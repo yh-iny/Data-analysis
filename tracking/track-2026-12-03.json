@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-03",
+  "position_stocks": [
+    {
+      "code": "603711",
+      "name": "香飘飘",
+      "price": 12.35,
+      "entry_price": 11.61,
+      "target_price": 13.24,
+      "stop_loss": 10.68,
+      "score": 85
+    },
+    {
+      "code": "600510",
+      "name": "黑牡丹",
+      "price": 7.96,
+      "entry_price": 7.48,
+      "target_price": 8.61,
+      "stop_loss": 6.88,
+      "score": 81
+    },
+    {
+      "code": "600611",
+      "name": "大众交通",
+      "price": 4.21,
+      "entry_price": 3.96,
+      "target_price": 4.68,
+      "stop_loss": 3.64,
+      "score": 78
+    },
+    {
+      "code": "002331",
+      "name": "皖通科技",
+      "price": 7.13,
+      "entry_price": 6.7,
+      "target_price": 7.95,
+      "stop_loss": 6.16,
+      "score": 76
+    },
+    {
+      "code": "600198",
+      "name": "大唐电信",
+      "price": 6.62,
+      "entry_price": 6.22,
+      "target_price": 7.46,
+      "stop_loss": 5.72,
+      "score": 76
+    },
+    {
+      "code": "002930",
+      "name": "宏川智慧",
+      "price": 7.7,
+      "entry_price": 7.24,
+      "target_price": 8.5,
+      "stop_loss": 6.66,
+      "score": 75
+    },
+    {
+      "code": "000544",
+      "name": "中原环保",
+      "price": 8.02,
+      "entry_price": 7.54,
+      "target_price": 8.59,
+      "stop_loss": 6.94,
+      "score": 74
+    },
+    {
+      "code": "000682",
+      "name": "东方电子",
+      "price": 9.93,
+      "entry_price": 9.33,
+      "target_price": 10.84,
+      "stop_loss": 8.58,
+      "score": 74
+    },
+    {
+      "code": "000099",
+      "name": "中信海直",
+      "price": 11.23,
+      "entry_price": 11.23,
+      "target_price": 13.24,
+      "stop_loss": 10.33,
+      "score": 73
+    },
+    {
+      "code": "000860",
+      "name": "顺鑫农业",
+      "price": 12.08,
+      "entry_price": 11.36,
+      "target_price": 13.48,
+      "stop_loss": 10.45,
+      "score": 72
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "price": 4.68,
+      "entry_price": 4.4,
+      "target_price": 4.94,
+      "stop_loss": 4.05,
+      "score": 71
+    },
+    {
+      "code": "605580",
+      "name": "恒盛能源",
+      "price": 15.71,
+      "entry_price": 14.77,
+      "target_price": 16.73,
+      "stop_loss": 13.59,
+      "score": 71
+    },
+    {
+      "code": "002183",
+      "name": "怡 亚 通",
+      "price": 3.89,
+      "entry_price": 3.62,
+      "target_price": 4.13,
+      "stop_loss": 3.29,
+      "score": 69
+    },
+    {
+      "code": "002697",
+      "name": "红旗连锁",
+      "price": 4.69,
+      "entry_price": 4.69,
+      "target_price": 5.26,
+      "stop_loss": 4.36,
+      "score": 69
+    },
+    {
+      "code": "002593",
+      "name": "日上集团",
+      "price": 3.86,
+      "entry_price": 3.86,
+      "target_price": 4.42,
+      "stop_loss": 3.59,
+      "score": 69
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "002930",
+      "name": "宏川智慧",
+      "price": 7.7,
+      "target_price": 8.71,
+      "stop_loss": 7.16,
+      "score": 97
+    },
+    {
+      "code": "600510",
+      "name": "黑牡丹",
+      "price": 7.96,
+      "target_price": 9.49,
+      "stop_loss": 7.4,
+      "score": 97
+    },
+    {
+      "code": "600611",
+      "name": "大众交通",
+      "price": 4.21,
+      "target_price": 4.73,
+      "stop_loss": 3.92,
+      "score": 95
+    },
+    {
+      "code": "002767",
+      "name": "先锋电子",
+      "price": 14.93,
+      "target_price": 16.79,
+      "stop_loss": 13.88,
+      "score": 92
+    },
+    {
+      "code": "603711",
+      "name": "香飘飘",
+      "price": 12.35,
+      "target_price": 14.19,
+      "stop_loss": 11.49,
+      "score": 92
+    },
+    {
+      "code": "600505",
+      "name": "西昌电力",
+      "price": 10.48,
+      "target_price": 12.43,
+      "stop_loss": 9.75,
+      "score": 92
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "price": 4.68,
+      "target_price": 5.34,
+      "stop_loss": 4.35,
+      "score": 85
+    },
+    {
+      "code": "000536",
+      "name": "华映科技",
+      "price": 3.28,
+      "target_price": 3.91,
+      "stop_loss": 3.05,
+      "score": 85
+    },
+    {
+      "code": "002183",
+      "name": "怡 亚 通",
+      "price": 3.89,
+      "target_price": 4.38,
+      "stop_loss": 3.62,
+      "score": 85
+    },
+    {
+      "code": "600892",
+      "name": "大晟文化",
+      "price": 4.92,
+      "target_price": 5.74,
+      "stop_loss": 4.58,
+      "score": 85
+    },
+    {
+      "code": "002331",
+      "name": "皖通科技",
+      "price": 7.13,
+      "target_price": 8.51,
+      "stop_loss": 6.63,
+      "score": 82
+    },
+    {
+      "code": "000544",
+      "name": "中原环保",
+      "price": 8.02,
+      "target_price": 9.23,
+      "stop_loss": 7.46,
+      "score": 82
+    },
+    {
+      "code": "000925",
+      "name": "众合科技",
+      "price": 6.82,
+      "target_price": 7.7,
+      "stop_loss": 6.34,
+      "score": 82
+    },
+    {
+      "code": "000409",
+      "name": "云鼎科技",
+      "price": 9.7,
+      "target_price": 10.98,
+      "stop_loss": 9.02,
+      "score": 82
+    },
+    {
+      "code": "000682",
+      "name": "东方电子",
+      "price": 9.93,
+      "target_price": 11.12,
+      "stop_loss": 9.23,
+      "score": 82
+    },
+    {
+      "code": "000721",
+      "name": "西安饮食",
+      "price": 6.07,
+      "target_price": 7.17,
+      "stop_loss": 5.65,
+      "score": 82
+    },
+    {
+      "code": "603887",
+      "name": "城地香江",
+      "price": 9.81,
+      "target_price": 11.67,
+      "stop_loss": 9.12,
+      "score": 82
+    },
+    {
+      "code": "600839",
+      "name": "四川长虹",
+      "price": 7.61,
+      "target_price": 8.78,
+      "stop_loss": 7.08,
+      "score": 82
+    },
+    {
+      "code": "600130",
+      "name": "波导股份",
+      "price": 4.36,
+      "target_price": 5.1,
+      "stop_loss": 4.05,
+      "score": 80
+    },
+    {
+      "code": "002565",
+      "name": "顺灏股份",
+      "price": 10.73,
+      "target_price": 12.59,
+      "stop_loss": 9.98,
+      "score": 77
+    }
+  ]
+}
