@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-04",
+  "position_stocks": [
+    {
+      "code": "002069",
+      "name": "獐子岛",
+      "price": 4.11,
+      "entry_price": 3.86,
+      "target_price": 4.39,
+      "stop_loss": 3.55,
+      "score": 80
+    },
+    {
+      "code": "000521",
+      "name": "长虹美菱",
+      "price": 5.02,
+      "entry_price": 4.72,
+      "target_price": 5.32,
+      "stop_loss": 4.34,
+      "score": 76
+    },
+    {
+      "code": "002324",
+      "name": "普利特",
+      "price": 9.19,
+      "entry_price": 8.64,
+      "target_price": 10.27,
+      "stop_loss": 7.95,
+      "score": 76
+    },
+    {
+      "code": "002357",
+      "name": "富临运业",
+      "price": 10.53,
+      "entry_price": 10.53,
+      "target_price": 12.9,
+      "stop_loss": 9.69,
+      "score": 72
+    },
+    {
+      "code": "000863",
+      "name": "三湘印象",
+      "price": 3.74,
+      "entry_price": 3.74,
+      "target_price": 4.37,
+      "stop_loss": 3.44,
+      "score": 71
+    },
+    {
+      "code": "002398",
+      "name": "垒知集团",
+      "price": 3.87,
+      "entry_price": 3.87,
+      "target_price": 4.31,
+      "stop_loss": 3.6,
+      "score": 68
+    },
+    {
+      "code": "002226",
+      "name": "江南化工",
+      "price": 7.46,
+      "entry_price": 6.94,
+      "target_price": 7.94,
+      "stop_loss": 6.32,
+      "score": 67
+    },
+    {
+      "code": "002111",
+      "name": "威海广泰",
+      "price": 7.37,
+      "entry_price": 7.37,
+      "target_price": 8.33,
+      "stop_loss": 6.85,
+      "score": 66
+    },
+    {
+      "code": "002968",
+      "name": "新大正",
+      "price": 8.21,
+      "entry_price": 8.21,
+      "target_price": 9.65,
+      "stop_loss": 7.64,
+      "score": 63
+    },
+    {
+      "code": "002200",
+      "name": "交投生态",
+      "price": 5.45,
+      "entry_price": 5.45,
+      "target_price": 6.42,
+      "stop_loss": 5.07,
+      "score": 63
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "price": 11.8,
+      "entry_price": 10.97,
+      "target_price": 12.56,
+      "stop_loss": 9.98,
+      "score": 62
+    },
+    {
+      "code": "002457",
+      "name": "青龙管业",
+      "price": 10.0,
+      "entry_price": 10.0,
+      "target_price": 11.25,
+      "stop_loss": 9.3,
+      "score": 62
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 10.42,
+      "entry_price": 9.69,
+      "target_price": 11.08,
+      "stop_loss": 8.82,
+      "score": 61
+    },
+    {
+      "code": "002298",
+      "name": "中电鑫龙",
+      "price": 8.69,
+      "entry_price": 8.08,
+      "target_price": 8.93,
+      "stop_loss": 7.35,
+      "score": 61
+    },
+    {
+      "code": "002286",
+      "name": "保龄宝",
+      "price": 8.97,
+      "entry_price": 8.97,
+      "target_price": 10.56,
+      "stop_loss": 8.34,
+      "score": 61
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "002069",
+      "name": "獐子岛",
+      "price": 4.11,
+      "target_price": 4.82,
+      "stop_loss": 3.82,
+      "score": 100
+    },
+    {
+      "code": "000521",
+      "name": "长虹美菱",
+      "price": 5.02,
+      "target_price": 5.79,
+      "stop_loss": 4.67,
+      "score": 97
+    },
+    {
+      "code": "002298",
+      "name": "中电鑫龙",
+      "price": 8.69,
+      "target_price": 10.32,
+      "stop_loss": 8.08,
+      "score": 97
+    },
+    {
+      "code": "002324",
+      "name": "普利特",
+      "price": 9.19,
+      "target_price": 10.89,
+      "stop_loss": 8.55,
+      "score": 82
+    },
+    {
+      "code": "000545",
+      "name": "金浦钛业",
+      "price": 2.2,
+      "target_price": 2.58,
+      "stop_loss": 2.05,
+      "score": 80
+    },
+    {
+      "code": "002398",
+      "name": "垒知集团",
+      "price": 3.87,
+      "target_price": 4.6,
+      "stop_loss": 3.6,
+      "score": 75
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 10.42,
+      "target_price": 11.25,
+      "stop_loss": 9.69,
+      "score": 72
+    },
+    {
+      "code": "002026",
+      "name": "山东威达",
+      "price": 16.08,
+      "target_price": 17.81,
+      "stop_loss": 14.95,
+      "score": 72
+    },
+    {
+      "code": "000066",
+      "name": "中国长城",
+      "price": 14.17,
+      "target_price": 15.03,
+      "stop_loss": 13.18,
+      "score": 67
+    },
+    {
+      "code": "002226",
+      "name": "江南化工",
+      "price": 7.46,
+      "target_price": 8.05,
+      "stop_loss": 6.94,
+      "score": 65
+    },
+    {
+      "code": "002578",
+      "name": "闽发铝业",
+      "price": 4.3,
+      "target_price": 4.76,
+      "stop_loss": 4.0,
+      "score": 60
+    },
+    {
+      "code": "000802",
+      "name": "北京文化",
+      "price": 3.63,
+      "target_price": 4.03,
+      "stop_loss": 3.38,
+      "score": 60
+    },
+    {
+      "code": "000620",
+      "name": "盈新发展",
+      "price": 2.49,
+      "target_price": 2.7,
+      "stop_loss": 2.32,
+      "score": 60
+    },
+    {
+      "code": "000711",
+      "name": "京蓝科技",
+      "price": 4.43,
+      "target_price": 4.73,
+      "stop_loss": 4.12,
+      "score": 60
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "price": 11.8,
+      "target_price": 12.74,
+      "stop_loss": 10.97,
+      "score": 57
+    },
+    {
+      "code": "002286",
+      "name": "保龄宝",
+      "price": 8.97,
+      "target_price": 9.61,
+      "stop_loss": 8.34,
+      "score": 57
+    },
+    {
+      "code": "002654",
+      "name": "万润科技",
+      "price": 9.75,
+      "target_price": 10.38,
+      "stop_loss": 9.07,
+      "score": 57
+    },
+    {
+      "code": "002735",
+      "name": "王子新材",
+      "price": 9.95,
+      "target_price": 11.05,
+      "stop_loss": 9.25,
+      "score": 57
+    },
+    {
+      "code": "002036",
+      "name": "联创电子",
+      "price": 6.13,
+      "target_price": 6.7,
+      "stop_loss": 5.7,
+      "score": 57
+    },
+    {
+      "code": "002614",
+      "name": "奥佳华",
+      "price": 6.46,
+      "target_price": 6.88,
+      "stop_loss": 6.01,
+      "score": 57
+    }
+  ]
+}
