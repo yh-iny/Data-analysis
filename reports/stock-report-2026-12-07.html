@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>干云大模型 - 2026年12月07日</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f0f4f8; color: #1e293b; line-height: 1.6; }
+
+  .header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1d4ed8 100%); color: white; padding: 32px 40px; }
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: 2px; }
+  .header .subtitle { opacity: 0.8; margin-top: 6px; font-size: 14px; }
+  .header .date-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 16px; border-radius: 20px; font-size: 13px; margin-top: 10px; }
+
+  .main { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .stat-value { font-size: 32px; font-weight: 700; margin: 6px 0; }
+  .stat-label { color: #64748b; font-size: 13px; }
+  .stat-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .card-title { font-size: 16px; font-weight: 700; color: #0f172a; padding-bottom: 14px; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+  /* 新闻 */
+  .news-item { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .news-item:last-child { border-bottom: none; }
+  .news-time { color: #3b82f6; font-size: 12px; font-weight: 600; margin-right: 8px; }
+  .news-title { font-size: 14px; color: #1e293b; }
+  .news-summary { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+  /* 新闻股票关联徽章 */
+  .news-stock-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .stock-badge { display: inline-flex; align-items: center; gap: 3px; background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1d4ed8; font-size: 11px; padding: 2px 8px; border-radius: 12px; cursor: pointer; transition: all 0.2s; border: 1px solid #93c5fd; }
+  .stock-badge:hover { background: linear-gradient(135deg, #bfdbfe, #93c5fd); transform: scale(1.05); }
+  .badge-code { color: #6b7280; font-size: 10px; font-family: monospace; }
+
+  /* 可点击统计卡片 */
+  .stat-card-clickable { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; position: relative; }
+  .stat-card-clickable:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .stat-card-clickable::after { content: "▾"; position: absolute; right: 14px; top: 14px; font-size: 14px; color: #94a3b8; transition: transform 0.3s; }
+  .stat-card-clickable.open::after { transform: rotate(180deg); }
+
+  /* 展开面板（独立于stats-grid外部） */
+  .expand-panel { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s, margin 0.3s; background: #f8fafc; border-radius: 12px; margin-bottom: 16px; border: 1px solid #e2e8f0; }
+  .expand-panel.show { max-height: 400px; padding: 16px 20px; }
+  .sector-chip { display: inline-block; background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 14px; margin: 4px; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .sector-chip .sector-name { font-weight: 600; color: #1e293b; }
+  .sector-chip .sector-pct { color: #dc2626; font-size: 12px; margin-left: 6px; }
+  .sector-chip .sector-pct.down { color: #16a34a; }
+  .sector-chip .sector-stocks { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+  /* 行业 */
+  .ind-row { display: flex; align-items: center; padding: 8px 0; gap: 10px; border-bottom: 1px solid #f8fafc; }
+  .ind-name { width: 90px; font-size: 13px; flex-shrink: 0; }
+  .ind-bar-wrap { flex: 1; background: #f1f5f9; border-radius: 4px; height: 8px; overflow: hidden; }
+  .ind-bar { height: 100%; border-radius: 4px; transition: width 0.3s; }
+  .ind-pct { width: 55px; text-align: right; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .ind-meta { width: 80px; font-size: 11px; color: #94a3b8; flex-shrink: 0; }
+
+  /* 推荐表格（冻结表头） */
+  .rec-table-wrap { overflow-x: auto; max-height: 600px; overflow-y: auto; position: relative; }
+  .rec-table-wrap thead th { position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 #e2e8f0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f8fafc; color: #64748b; font-weight: 600; padding: 12px 10px; text-align: left; border-bottom: 2px solid #e2e8f0; white-space: nowrap; }
+  .rec-row { border-bottom: 1px solid #f1f5f9; transition: background 0.15s; }
+  .rec-row:hover { background: #f8fafc; }
+  td { padding: 12px 10px; vertical-align: middle; }
+  .rank-cell { font-size: 18px; }
+  .stock-name { font-weight: 600; color: #0f172a; }
+  .stock-code { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+  .price-cell { font-weight: 700; font-size: 15px; color: #0f172a; }
+  .target-cell { font-weight: 700; color: #dc2626; }
+  .score-cell { display: flex; align-items: center; gap: 8px; }
+  .score-bar-wrap { width: 60px; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+  .score-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); border-radius: 3px; }
+  .reason-cell { max-width: 200px; }
+  .reason-tags { color: #64748b; font-size: 12px; }
+  .catalyst-text { color: #d97706; font-size: 11px; margin-top: 3px; }
+
+  .rise-tag { display: inline-block; background: linear-gradient(135deg, #fee2e2, #fecaca); color: #dc2626; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 2px; font-weight: 600; }
+  .rising-row { border-bottom: 1px solid #f1f5f9; transition: background 0.15s; }
+  .rising-row:hover { background: #fff7ed; }
+
+  .pos-tag { display: inline-block; background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #7c3aed; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 2px; font-weight: 600; }
+  .pos-row { border-bottom: 1px solid #f1f5f9; transition: background 0.15s; }
+  .pos-row:hover { background: #f5f3ff; }
+
+  .chart-container { position: relative; height: 280px; }
+
+  .disclaimer { background: #fef3c7; border: 1px solid #fbbf24; border-radius: 8px; padding: 14px 20px; margin-top: 24px; font-size: 12px; color: #92400e; line-height: 1.8; }
+
+  .footer { text-align: center; color: #94a3b8; font-size: 12px; padding: 20px; }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📈 干云大模型</h1>
+  <p class="subtitle">全球财经资讯 · 行业板块 · 低价潜力股推荐</p>
+  <span class="date-badge">📅 2026年12月07日 · 数据来源: 东财/同花顺/腾讯财经</span>
+</div>
+
+<div class="main">
+
+  <!-- 市场一句话摘要 -->
+  <div style="background:linear-gradient(135deg, #d97706, #b45309);border-radius:12px;padding:18px 24px;margin-bottom:16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;color:white;font-size:14px">
+    <div style="font-weight:700;font-size:16px">🔴 今日市场情绪：偏弱</div>
+    <div> | 上涨家数 30%</div>
+    <div> | 最佳策略：<strong>谨慎观望</strong></div>
+    <div> | 首选板块：<strong>国企改革, 脑机接口, 量子科技</strong></div>
+    <div> | 仓位建议：<strong>30%（弱市缩减）</strong></div>
+    <div style="background:rgba(255,255,255,0.2);padding:2px 10px;border-radius:10px;font-size:12px">📉 沪指3601线下，仓位已自动下调</div>
+  </div>
+
+  
+
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:12px 18px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;gap:12px">
+    <span style="font-size:18px">✅</span>
+    <span><strong>数据源健康度：</strong>东财push2（主）+ 腾讯行情（辅） | 换手率缺失率 <strong>0.0%</strong>（正常）</span>
+  </div>
+
+  <!-- 回测验证 -->
+  <div style="background:white;border-radius:12px;padding:16px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08);font-size:13px">
+    <strong>📊 历史回测（近5日）：</strong>
+    总推荐 175 只 |
+    <span style="color:#dc2626">✅ 达目标价 20只(11.4%)</span> |
+    <span style="color:#dc2626">❌ 触止损 29只(16.6%)</span> |
+    <span style="color:#3b82f6">🔄 运行中 126只(72.0%)</span>
+     | <span style="color:#d97706">⚠️ 重复推荐：600162(2日)、000571(2日)、002480(2日)</span>
+  </div>
+
+  <!-- 核心推荐池 -->
+  <div class="card" style="margin-bottom:16px;border-left:4px solid #7c3aed">
+    <div class="card-title">⭐ 今日核心推荐池（≤3只 · 首选建仓标的）</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div style="background:linear-gradient(135deg, #f5f3ff, #ede9fe);border-radius:10px;padding:16px;border:1px solid #7c3aed">
+          <div style="font-weight:700;font-size:16px;color:#0f172a">伟星新材<span style="font-size:12px;color:#94a3b8;margin-left:6px">002372</span></div>
+          <span style="display:inline-block;background:#7c3aed;color:white;padding:1px 10px;border-radius:10px;font-size:11px;margin-top:4px">🏆 今日首选</span>
+          <div style="margin-top:8px;font-size:13px">
+            <div>现价 <strong>¥8.65</strong> | 入场 <strong style="color:#3b82f6">¥8.13</strong></div>
+            <div>目标 <strong style="color:#dc2626">¥9.2</strong> | 止损 <strong style="color:#16a34a">¥7.48</strong></div>
+            <div>仓位 <strong style="color:#7c3aed">试探仓(5%)</strong> | 盈亏比 <strong>0.5:1</strong></div>
+            <div style="margin-top:6px;color:#64748b;font-size:12px">低价区间，建仓成本可控 · 换手率2.2%温和，筹码稳定</div>
+            <div style="margin-top:4px;color:#16a34a;font-size:11px">⚠ 单票最大亏损: ¥400 (8.0%)</div>
+          </div>
+        </div><div style="background:#f8fafc;border-radius:10px;padding:16px;border:1px solid #e2e8f0">
+          <div style="font-weight:700;font-size:16px;color:#0f172a">京蓝科技<span style="font-size:12px;color:#94a3b8;margin-left:6px">000711</span></div>
+          <span style="display:inline-block;background:#7c3aed;color:white;padding:1px 10px;border-radius:10px;font-size:11px;margin-top:4px">🏆 重点备选</span>
+          <div style="margin-top:8px;font-size:13px">
+            <div>现价 <strong>¥4.48</strong> | 入场 <strong style="color:#3b82f6">¥4.21</strong></div>
+            <div>目标 <strong style="color:#dc2626">¥5.02</strong> | 止损 <strong style="color:#16a34a">¥3.87</strong></div>
+            <div>仓位 <strong style="color:#7c3aed">试探仓(5%)</strong> | 盈亏比 <strong>0.9:1</strong></div>
+            <div style="margin-top:6px;color:#64748b;font-size:12px">超低价位，弹性空间大 · 换手率3.0%温和，筹码稳定</div>
+            <div style="margin-top:4px;color:#16a34a;font-size:11px">⚠ 单票最大亏损: ¥404 (8.1%)</div>
+          </div>
+        </div><div style="background:#f8fafc;border-radius:10px;padding:16px;border:1px solid #e2e8f0">
+          <div style="font-weight:700;font-size:16px;color:#0f172a">潮宏基<span style="font-size:12px;color:#94a3b8;margin-left:6px">002345</span></div>
+          <span style="display:inline-block;background:#7c3aed;color:white;padding:1px 10px;border-radius:10px;font-size:11px;margin-top:4px">🏆 重点备选</span>
+          <div style="margin-top:8px;font-size:13px">
+            <div>现价 <strong>¥8.44</strong> | 入场 <strong style="color:#3b82f6">¥8.44</strong></div>
+            <div>目标 <strong style="color:#dc2626">¥9.87</strong> | 止损 <strong style="color:#16a34a">¥7.76</strong></div>
+            <div>仓位 <strong style="color:#7c3aed">轻仓(15-20%)</strong> | 盈亏比 <strong>2.1:1</strong></div>
+            <div style="margin-top:6px;color:#64748b;font-size:12px">低价区间，建仓成本可控 · 换手率3.5%温和，筹码稳定</div>
+            <div style="margin-top:4px;color:#16a34a;font-size:11px">⚠ 单票最大亏损: ¥1,410 (8.1%)</div>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 回避清单 -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">🚫 今日回避清单（10只）</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>东方海洋</strong>(002086) · ¥5.31<br><span style="color:#dc2626">PE为负(-90)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>证通电子</strong>(002197) · ¥10.89<br><span style="color:#dc2626">PE为负(-22)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>勤上股份</strong>(002638) · ¥4.8<br><span style="color:#dc2626">PE为负(-28)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>东方雨虹</strong>(002271) · ¥9.78<br><span style="color:#dc2626">PE为负(-601)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>万  科Ａ</strong>(000002) · ¥3.06<br><span style="color:#dc2626">PE为负(-0)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>楚天龙</strong>(003040) · ¥15.22<br><span style="color:#dc2626">PE为负(-176)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>劲嘉股份</strong>(002191) · ¥3.16<br><span style="color:#dc2626">PE为负(-11)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>川润股份</strong>(002272) · ¥13.03<br><span style="color:#dc2626">PE为负(-75)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>恒宝股份</strong>(002104) · ¥10.77<br><span style="color:#dc2626">PE为负(-152)且无题材催化</span></div><div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px"><strong>我爱我家</strong>(000560) · ¥2.65<br><span style="color:#dc2626">PE为负(-202)且无题材催化</span></div>
+    </div>
+  </div>
+
+  <!-- 核心统计（4卡片一行） -->
+  <div class="stats-grid">
+    <div class="stat-card stat-card-clickable" onclick="togglePanel('newsPanel', this)">
+      <div class="stat-label">📰 今日资讯</div>
+      <div class="stat-value" style="color:#3b82f6">30</div>
+      <div class="stat-sub">条全球财经快讯</div>
+    </div>
+    <div class="stat-card stat-card-clickable" onclick="togglePanel('themePanel', this)">
+      <div class="stat-label">🔥 强势题材</div>
+      <div class="stat-value" style="color:#f59e0b">53</div>
+      <div class="stat-sub">只今日强势股涨停</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">🏆 领涨行业</div>
+      <div class="stat-value" style="color:#dc2626;font-size:22px">航空机场</div>
+      <div class="stat-sub">涨幅 +1.42%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">💡 推荐低价股</div>
+      <div class="stat-value" style="color:#8b5cf6">20</div>
+      <div class="stat-sub">高信心 14 只 · 均预期涨 14.2%</div>
+    </div>
+  </div>
+
+  <!-- 展开面板（放在grid外部，不影响4卡片一行布局） -->
+  <div id="newsPanel" class="expand-panel">
+    <div style="font-size:14px;font-weight:600;color:#1e293b;margin-bottom:10px">📊 今日资讯关联板块</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px"><div class="sector-chip"><span class="sector-name">航空机场</span><span class="sector-pct ">+1.42%</span><div class="sector-stocks">领涨: 600009</div></div><div class="sector-chip"><span class="sector-name">铁路公路</span><span class="sector-pct down">-0.15%</span><div class="sector-stocks">领涨: 600548</div></div><div class="sector-chip"><span class="sector-name">物流</span><span class="sector-pct ">+0.05%</span><div class="sector-stocks">领涨: 600180</div></div><div class="sector-chip"><span class="sector-name">水泥</span><span class="sector-pct ">+0.2%</span><div class="sector-stocks">领涨: 605122</div></div><div class="sector-chip"><span class="sector-name">公用事业</span><span class="sector-pct down">-0.01%</span><div class="sector-stocks">领涨: 603080</div></div><div class="sector-chip"><span class="sector-name">电力</span><span class="sector-pct down">-0.11%</span><div class="sector-stocks">领涨: 601778</div></div><div class="sector-chip"><span class="sector-name">农林牧渔</span><span class="sector-pct ">+0.01%</span><div class="sector-stocks">领涨: 002868</div></div><div class="sector-chip"><span class="sector-name">纺织服饰</span><span class="sector-pct ">+0.04%</span><div class="sector-stocks">领涨: 002345</div></div><div class="sector-chip"><span class="sector-name">煤炭</span><span class="sector-pct ">+0.62%</span><div class="sector-stocks">领涨: 600256</div></div><div class="sector-chip"><span class="sector-name">食品饮料</span><span class="sector-pct ">+2.21%</span><div class="sector-stocks">领涨: 601579</div></div><div class="sector-chip"><span class="sector-name">家居用品</span><span class="sector-pct ">+0.61%</span><div class="sector-stocks">领涨: 603838</div></div><div class="sector-chip"><span class="sector-name">通信设备</span><span class="sector-pct down">-3.45%</span><div class="sector-stocks">领涨: 603118</div></div></div>
+  </div>
+  <div id="themePanel" class="expand-panel">
+    <div style="font-size:14px;font-weight:600;color:#1e293b;margin-bottom:10px">🔥 强势题材 & 关联股票</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px"><div class="sector-chip"><span class="sector-name">国企改革</span><span class="sector-pct">4次</span><div class="sector-stocks">北新建材 · 民丰特纸 · 长虹美菱</div></div><div class="sector-chip"><span class="sector-name">脑机接口</span><span class="sector-pct">4次</span><div class="sector-stocks">澳洋健康 · 麒盛科技 · 创新医疗</div></div><div class="sector-chip"><span class="sector-name">量子科技</span><span class="sector-pct">4次</span><div class="sector-stocks">神州信息 · 长虹美菱 · 华立股份</div></div><div class="sector-chip"><span class="sector-name">人形机器人</span><span class="sector-pct">3次</span><div class="sector-stocks">夏厦精密 · 恒而达 · *ST九鼎</div></div><div class="sector-chip"><span class="sector-name">大消费</span><span class="sector-pct">2次</span><div class="sector-stocks">巴比食品 · 惠而浦</div></div><div class="sector-chip"><span class="sector-name">AI应用</span><span class="sector-pct">2次</span><div class="sector-stocks">家家悦 · 神州信息</div></div><div class="sector-chip"><span class="sector-name">华为昇腾</span><span class="sector-pct">2次</span><div class="sector-stocks">深圳华强 · 神州信息</div></div><div class="sector-chip"><span class="sector-name">机器人</span><span class="sector-pct">2次</span><div class="sector-stocks">汇川技术 · 埃斯顿 · 拓斯达</div></div><div class="sector-chip"><span class="sector-name">医疗服务</span><span class="sector-pct">2次</span><div class="sector-stocks">澳洋健康 · 创新医疗</div></div><div class="sector-chip"><span class="sector-name">股份回购</span><span class="sector-pct">2次</span><div class="sector-stocks">共进股份 · 华立股份</div></div><div class="sector-chip"><span class="sector-name">华为概念</span><span class="sector-pct">2次</span><div class="sector-stocks">华映科技 · 捷荣技术</div></div><div class="sector-chip"><span class="sector-name">高端黄酒</span><span class="sector-pct">1次</span><div class="sector-stocks">古越龙山</div></div></div>
+  </div>
+
+  <!-- 新闻 + 行业排名 -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📰 全球财经快讯</div>
+      <div style="max-height:380px;overflow-y:auto">
+        
+        <div class="news-item">
+          <span class="news-time">17:46:04</span>
+          <span class="news-title">明阳智能：拟1亿元至1.5亿元回购公司股份</span>
+          
+          <p class="news-summary">【明阳智能：拟1亿元至1.5亿元回购公司股份】明阳智能(601615.SH)公告称，公司拟以自有资金和/或自筹资金通过集中竞价交易方式回购股份，回购金额不低于1亿元且不超过1.5亿元，回购价格不超过11.68元/股，回购期限为董事会审议通过之日起3个月内。</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:45:35</span>
+          <span class="news-title">财政部、人社部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整</span>
+          <div class="news-stock-badges"><span class="stock-badge" title="题材关联: 金融">招商银行<span class="badge-code">600036</span></span><span class="stock-badge" title="题材关联: 金融">中国平安<span class="badge-code">601318</span></span><span class="stock-badge" title="题材关联: 金融">东方财富<span class="badge-code">300059</span></span></div>
+          <p class="news-summary">【财政部、人社部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。其中指出，根据全国社会保障基金投资运营需要以及金融市场变化，财政部、人力资</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:44:21</span>
+          <span class="news-title">根据全国社会保障基金投资运营需要以及金融市场变化 财政部、人社部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整</span>
+          <div class="news-stock-badges"><span class="stock-badge" title="题材关联: 金融">招商银行<span class="badge-code">600036</span></span><span class="stock-badge" title="题材关联: 金融">中国平安<span class="badge-code">601318</span></span><span class="stock-badge" title="题材关联: 金融">东方财富<span class="badge-code">300059</span></span></div>
+          <p class="news-summary">【根据全国社会保障基金投资运营需要以及金融市场变化 财政部、人社部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整】《全国社会保障基金境内投资管理办法》中指出，根据全国社会保障基金投资运营需要以及金融市场变化，财政部、人力资源社会保障部商有关部门适时报请国务院对全国社会保障基金投资范</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:42:54</span>
+          <span class="news-title">两部门：全国社会保障基金参与股指期货、国债期货、股指期权以及银行间市场利率和信用衍生品交易 只能以套期保值为目的</span>
+          
+          <p class="news-summary">【两部门：全国社会保障基金参与股指期货、国债期货、股指期权以及银行间市场利率和信用衍生品交易 只能以套期保值为目的】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。其中指出，全国社会保障基金参与股指期货、</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:41:19</span>
+          <span class="news-title">两部门：全国社会保障基金投资股票、存托凭证、混合型证券投资基金等合计不得高于40%</span>
+          
+          <p class="news-summary">【两部门：全国社会保障基金投资股票、存托凭证、混合型证券投资基金等合计不得高于40%】财政部等两部门发布全国社会保障基金境内投资管理办法。办法提出，股票、存托凭证、混合型证券投资基金、股票型证券投资基金、基础设施领域不动产投资信托基金、上市公司优先股，合计不得高于40%。直接股权投资、非上市公司优先</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:39:50</span>
+          <span class="news-title">两部门：应当建立健全对全国社会保障基金投资运营的长周期考核机制</span>
+          <div class="news-stock-badges"><span class="stock-badge" title="题材关联: 核电">中国核电<span class="badge-code">601985</span></span><span class="stock-badge" title="题材关联: 核电">中核科技<span class="badge-code">000777</span></span><span class="stock-badge" title="题材关联: 核电">江苏神通<span class="badge-code">002438</span></span></div>
+          <p class="news-summary">【两部门：应当建立健全对全国社会保障基金投资运营的长周期考核机制】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。其中指出，社保基金会应当审慎、稳健管理运营全国社会保障基金，科学制定投资运营相关制度，并按</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:38:33</span>
+          <span class="news-title">南向资金净卖逾96亿港元 净买入MINIMAX-W近8亿港元</span>
+          <div class="news-stock-badges"><span class="stock-badge" title="新闻直接提及中芯国际">中芯国际<span class="badge-code">688981</span></span><span class="stock-badge" title="新闻直接提及建设银行">建设银行<span class="badge-code">601939</span></span></div>
+          <p class="news-summary">【南向资金净卖逾96亿港元 净买入MINIMAX-W近8亿港元】南向十大成交股中，MINIMAX-W、中芯国际、美团-W分别获净买入7.51亿港元、2.86亿港元、1.71亿港元。盈富基金、南方恒生科技、建设银行分别遭净卖出48.07亿港元、8.87亿港元、4.09亿港元。</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:38:00</span>
+          <span class="news-title">社保基金会开展直接股权投资和私募股权基金投资 应当坚持安全至上、优中选优原则</span>
+          
+          <p class="news-summary">【社保基金会开展直接股权投资和私募股权基金投资 应当坚持安全至上、优中选优原则】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。社保基金会开展直接股权投资和私募股权基金投资，应当坚持安全至上、优中选优原则</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:37:51</span>
+          <span class="news-title">财政部等两部门发布全国社会保障基金境内投资管理办法</span>
+          
+          <p class="news-summary">【财政部等两部门发布全国社会保障基金境内投资管理办法】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:36:00</span>
+          <span class="news-title">华塑股份：公司烧碱产销基本平衡 不存在大量累库的情况</span>
+          
+          <p class="news-summary">【华塑股份：公司烧碱产销基本平衡 不存在大量累库的情况】华塑股份(600935)12月7日在互动平台表示，从烧碱近期价格来看，同比确有下降，也说明烧碱阶段性需求疲软，是否属于结构性过剩不好判断，公司烧碱产销基本平衡，不存在大量累库的情况。公司持续关注市场变化，通过优化销售渠道和政策，积极应对市场波动</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:33:33</span>
+          <span class="news-title">纷美包装：将于12月9日上午9时起取消上市地位</span>
+          
+          <p class="news-summary">【纷美包装：将于12月9日上午9时起取消上市地位】纷美包装12月7日在港交所公告，香港联合交易所有限公司（联交所）宣布，由2026年12月9日上午9时起，纷美包装有限公司的上市地位将根据《上市规则》第6.01A(1)条予以取消。</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:33:33</span>
+          <span class="news-title">英国央行行长贝利：英国金融市场代币化应从试验转向规模化应用</span>
+          <div class="news-stock-badges"><span class="stock-badge" title="题材关联: 金融">招商银行<span class="badge-code">600036</span></span><span class="stock-badge" title="题材关联: 金融">中国平安<span class="badge-code">601318</span></span><span class="stock-badge" title="题材关联: 金融">东方财富<span class="badge-code">300059</span></span></div>
+          <p class="news-summary">【英国央行行长贝利：英国金融市场代币化应从试验转向规模化应用】12月7日，英国央行行长安德鲁·贝利表示，英国金融市场代币化发展应从技术试验转向实际应用和规模化推广，以提高市场效率、韧性和竞争力。英国已通过升级实时全额结算系统（RTGS）、设立数字证券沙盒等措施奠定基础，财政部预计于2027年第一季度</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:31:08</span>
+          <span class="news-title">摩尔线程今日大宗交易折价成交41万股 成交额1.15亿元</span>
+          
+          <p class="news-summary">【摩尔线程今日大宗交易折价成交41万股 成交额1.15亿元】12月7日，摩尔线程大宗交易成交41万股，成交额1.15亿元，占当日总成交额的1.14%，成交价279.35元，较市场收盘价285.05元折价2%。</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:31:07</span>
+          <span class="news-title">国雄资本：将重仓布局量子计算赛道 预计3至5年逐步商用</span>
+          <div class="news-stock-badges"><span class="stock-badge" title="题材关联: 量子计算">国盾量子<span class="badge-code">688027</span></span><span class="stock-badge" title="题材关联: 量子计算">科大国创<span class="badge-code">300520</span></span><span class="stock-badge" title="题材关联: 量子计算">神州信息<span class="badge-code">000555</span></span></div>
+          <p class="news-summary">【国雄资本：将重仓布局量子计算赛道 预计3至5年逐步商用】12月7日，国雄资本董事长姚尚坤对外表示，量子计算已被纳入总规模50亿元的“韧性计划”，成为八个重点关注领域之一。公司将把量子计算作为重点投资方向。他预计，量子计算将在未来3至5年内逐步实现商业化应用。</p>
+        </div>
+        <div class="news-item">
+          <span class="news-time">17:30:50</span>
+          <span class="news-title">风范股份：拟1亿元至2亿元回购公司股份</span>
+          
+          <p class="news-summary">【风范股份：拟1亿元至2亿元回购公司股份】风范股份(601700.SH)公告称，公司拟以集中竞价交易方式回购股份，回购资金总额不低于1亿元(含)，不超过2亿元(含)，回购价格不超过8元/股，回购股份将用于员工持股计划或股权激励，回购期限为董事会审议通过之日起12个月内。</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 行业板块涨跌 TOP10</div>
+      
+        <div class="ind-row">
+          <span class="ind-name">航空机场</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:11.36%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+1.42%</span>
+          <span class="ind-meta">涨10跌3</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">铁路公路</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:1.2%;background:#16a34a"></div>
+          </div>
+          <span class="ind-pct" style="color:#16a34a">-0.15%</span>
+          <span class="ind-meta">涨23跌11</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">物流</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:0.4%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+0.05%</span>
+          <span class="ind-meta">涨23跌24</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">水泥</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:1.6%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+0.2%</span>
+          <span class="ind-meta">涨11跌12</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">公用事业</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:0.08%;background:#16a34a"></div>
+          </div>
+          <span class="ind-pct" style="color:#16a34a">-0.01%</span>
+          <span class="ind-meta">涨63跌67</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">电力</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:0.88%;background:#16a34a"></div>
+          </div>
+          <span class="ind-pct" style="color:#16a34a">-0.11%</span>
+          <span class="ind-meta">涨49跌55</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">农林牧渔</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:0.08%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+0.01%</span>
+          <span class="ind-meta">涨51跌56</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">纺织服饰</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:0.32%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+0.04%</span>
+          <span class="ind-meta">涨51跌52</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">煤炭</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:4.96%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+0.62%</span>
+          <span class="ind-meta">涨24跌7</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-name">食品饮料</span>
+          <div class="ind-bar-wrap">
+            <div class="ind-bar" style="width:17.68%;background:#dc2626"></div>
+          </div>
+          <span class="ind-pct" style="color:#dc2626">+2.21%</span>
+          <span class="ind-meta">涨92跌35</span>
+        </div>
+    </div>
+  </div>
+
+  <!-- 图表行 -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📊 行业涨跌幅对比</div>
+      <div class="chart-container">
+        <canvas id="industryChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔥 热门题材词频 TOP20</div>
+      <div class="chart-container">
+        <canvas id="tagChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推荐股票表 -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">💎 低价潜力股推荐清单（2026年12月07日）</div>
+    <p style="color:#64748b;font-size:13px;margin-bottom:16px">
+      筛选条件：股价 2~20元 · 非ST · 综合评分≥40 · 按评分降序排列
+    </p>
+    <div class="rec-table-wrap sticky-header">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>股票</th>
+            <th>现价</th>
+            <th>今日涨跌</th>
+            <th>综合评分</th>
+            <th>目标价</th>
+            <th>预期涨幅</th>
+            <th>止损价</th>
+            <th>信心</th>
+            <th>推荐理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr class="rec-row">
+          <td class="rank-cell">🥇</td>
+          <td>
+            <div class="stock-name">绿康生化</div>
+            <div class="stock-code">002868</div>
+          </td>
+          <td class="price-cell">¥18.14</td>
+          <td style="color:#dc2626">+10.01%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:87%"></div>
+            </div>
+            <span>87</span>
+          </td>
+          <td class="target-cell">¥20.77</td>
+          <td style="color:#dc2626;font-weight:600">+14.5%</td>
+          <td style="color:#16a34a">¥16.87</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 土地收储+兽药+出售绿安生物+合成生物 | 行业领涨: 农林牧渔</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">🥈</td>
+          <td>
+            <div class="stock-name">京蓝科技</div>
+            <div class="stock-code">000711</div>
+          </td>
+          <td class="price-cell">¥4.48</td>
+          <td style="color:#dc2626">+10.07%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:85%"></div>
+            </div>
+            <span>85</span>
+          </td>
+          <td class="target-cell">¥5.32</td>
+          <td style="color:#dc2626;font-weight:600">+18.7%</td>
+          <td style="color:#16a34a">¥4.17</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">超低价格弹性大 · 换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 铟靶新材+7N高纯铟+小金属</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">🥉</td>
+          <td>
+            <div class="stock-name">星光股份</div>
+            <div class="stock-code">002076</div>
+          </td>
+          <td class="price-cell">¥2.34</td>
+          <td style="color:#dc2626">+9.86%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:85%"></div>
+            </div>
+            <span>85</span>
+          </td>
+          <td class="target-cell">¥2.62</td>
+          <td style="color:#dc2626;font-weight:600">+12.0%</td>
+          <td style="color:#16a34a">¥2.18</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">超低价格弹性大 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 量子科技+信息安全+光伏组件 | 行业领涨: 家用电器</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#4</td>
+          <td>
+            <div class="stock-name">东易日盛</div>
+            <div class="stock-code">002713</div>
+          </td>
+          <td class="price-cell">¥7.99</td>
+          <td style="color:#dc2626">+10.06%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:82%"></div>
+            </div>
+            <span>82</span>
+          </td>
+          <td class="target-cell">¥8.97</td>
+          <td style="color:#dc2626;font-weight:600">+12.2%</td>
+          <td style="color:#16a34a">¥7.43</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 算力运营+资产注入+5.4亿数据中心协议</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#5</td>
+          <td>
+            <div class="stock-name">西安饮食</div>
+            <div class="stock-code">000721</div>
+          </td>
+          <td class="price-cell">¥6.24</td>
+          <td style="color:#dc2626">+10.05%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:82%"></div>
+            </div>
+            <span>82</span>
+          </td>
+          <td class="target-cell">¥7.3</td>
+          <td style="color:#dc2626;font-weight:600">+17.0%</td>
+          <td style="color:#16a34a">¥5.8</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 中华老字号+中餐申遗+国企改革</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#6</td>
+          <td>
+            <div class="stock-name">伟星新材</div>
+            <div class="stock-code">002372</div>
+          </td>
+          <td class="price-cell">¥8.65</td>
+          <td style="color:#dc2626">+10.05%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:82%"></div>
+            </div>
+            <span>82</span>
+          </td>
+          <td class="target-cell">¥10.21</td>
+          <td style="color:#dc2626;font-weight:600">+18.0%</td>
+          <td style="color:#16a34a">¥8.04</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 城市地下管网+塑料管道+高股息</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#7</td>
+          <td>
+            <div class="stock-name">远 望 谷</div>
+            <div class="stock-code">002161</div>
+          </td>
+          <td class="price-cell">¥5.06</td>
+          <td style="color:#dc2626">+10.00%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:82%"></div>
+            </div>
+            <span>82</span>
+          </td>
+          <td class="target-cell">¥6.03</td>
+          <td style="color:#dc2626;font-weight:600">+19.2%</td>
+          <td style="color:#16a34a">¥4.71</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 拟收购光泰通信+AI+RFID+消费物联网</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#8</td>
+          <td>
+            <div class="stock-name">法尔胜</div>
+            <div class="stock-code">000890</div>
+          </td>
+          <td class="price-cell">¥5.39</td>
+          <td style="color:#dc2626">+10.00%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:82%"></div>
+            </div>
+            <span>82</span>
+          </td>
+          <td class="target-cell">¥6.23</td>
+          <td style="color:#dc2626;font-weight:600">+15.5%</td>
+          <td style="color:#16a34a">¥5.01</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 环保业务+金属制品+股东户数下降</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#9</td>
+          <td>
+            <div class="stock-name">华映科技</div>
+            <div class="stock-code">000536</div>
+          </td>
+          <td class="price-cell">¥4.37</td>
+          <td style="color:#dc2626">+10.08%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:80%"></div>
+            </div>
+            <span>80</span>
+          </td>
+          <td class="target-cell">¥5.21</td>
+          <td style="color:#dc2626;font-weight:600">+19.2%</td>
+          <td style="color:#16a34a">¥4.06</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">超低价格弹性大 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 显示面板+华为概念+诉讼执行和解+福建国资</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#10</td>
+          <td>
+            <div class="stock-name">澳洋健康</div>
+            <div class="stock-code">002172</div>
+          </td>
+          <td class="price-cell">¥4.81</td>
+          <td style="color:#dc2626">+10.07%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:80%"></div>
+            </div>
+            <span>80</span>
+          </td>
+          <td class="target-cell">¥5.49</td>
+          <td style="color:#dc2626;font-weight:600">+14.2%</td>
+          <td style="color:#16a34a">¥4.47</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">超低价格弹性大 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 脑机接口+医疗服务+国资控股+“羊”字辈</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#11</td>
+          <td>
+            <div class="stock-name">竞业达</div>
+            <div class="stock-code">003005</div>
+          </td>
+          <td class="price-cell">¥13.2</td>
+          <td style="color:#dc2626">+10.00%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:77%"></div>
+            </div>
+            <span>77</span>
+          </td>
+          <td class="target-cell">¥15.33</td>
+          <td style="color:#dc2626;font-weight:600">+16.1%</td>
+          <td style="color:#16a34a">¥12.28</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 人形机器人实验系统+AI教育+智慧招考</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#12</td>
+          <td>
+            <div class="stock-name">神州信息</div>
+            <div class="stock-code">000555</div>
+          </td>
+          <td class="price-cell">¥12.98</td>
+          <td style="color:#dc2626">+10.00%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:77%"></div>
+            </div>
+            <span>77</span>
+          </td>
+          <td class="target-cell">¥15.55</td>
+          <td style="color:#dc2626;font-weight:600">+19.8%</td>
+          <td style="color:#16a34a">¥12.07</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 量子科技+华为昇腾+银行核心系统+AI应用</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#13</td>
+          <td>
+            <div class="stock-name">捷荣技术</div>
+            <div class="stock-code">002855</div>
+          </td>
+          <td class="price-cell">¥13.11</td>
+          <td style="color:#dc2626">+9.98%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:77%"></div>
+            </div>
+            <span>77</span>
+          </td>
+          <td class="target-cell">¥15.68</td>
+          <td style="color:#dc2626;font-weight:600">+19.6%</td>
+          <td style="color:#16a34a">¥12.19</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 消费电子+精密结构件+折叠屏+华为概念</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#14</td>
+          <td>
+            <div class="stock-name">长虹美菱</div>
+            <div class="stock-code">000521</div>
+          </td>
+          <td class="price-cell">¥5.52</td>
+          <td style="color:#dc2626">+9.96%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:77%"></div>
+            </div>
+            <span>77</span>
+          </td>
+          <td class="target-cell">¥6.44</td>
+          <td style="color:#dc2626;font-weight:600">+16.6%</td>
+          <td style="color:#16a34a">¥5.13</td>
+          <td><span style="background:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:12px">高</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 量子科技+洗衣机新品+国企改革</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#15</td>
+          <td>
+            <div class="stock-name">岩山科技</div>
+            <div class="stock-code">002195</div>
+          </td>
+          <td class="price-cell">¥5.7</td>
+          <td style="color:#dc2626">+10.04%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:72%"></div>
+            </div>
+            <span>72</span>
+          </td>
+          <td class="target-cell">¥6.06</td>
+          <td style="color:#dc2626;font-weight:600">+6.4%</td>
+          <td style="color:#16a34a">¥5.3</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:12px">中</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0%</div>
+            <div class="catalyst-text">题材: 脑机接口+脑电大模型+睡眠仪</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#16</td>
+          <td>
+            <div class="stock-name">百润股份</div>
+            <div class="stock-code">002568</div>
+          </td>
+          <td class="price-cell">¥18.92</td>
+          <td style="color:#dc2626">+10.00%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:72%"></div>
+            </div>
+            <span>72</span>
+          </td>
+          <td class="target-cell">¥20.39</td>
+          <td style="color:#dc2626;font-weight:600">+7.8%</td>
+          <td style="color:#16a34a">¥17.6</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:12px">中</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 威士忌+预调鸡尾酒+香精香料+终止定增</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#17</td>
+          <td>
+            <div class="stock-name">潮宏基</div>
+            <div class="stock-code">002345</div>
+          </td>
+          <td class="price-cell">¥8.44</td>
+          <td style="color:#dc2626">+6.97%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:72%"></div>
+            </div>
+            <span>72</span>
+          </td>
+          <td class="target-cell">¥9.29</td>
+          <td style="color:#dc2626;font-weight:600">+10.0%</td>
+          <td style="color:#16a34a">¥7.85</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:12px">中</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 中小盘弹性好</div>
+            <div class="catalyst-text">行业领涨: 纺织服饰</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#18</td>
+          <td>
+            <div class="stock-name">闽发铝业</div>
+            <div class="stock-code">002578</div>
+          </td>
+          <td class="price-cell">¥4.54</td>
+          <td style="color:#dc2626">+9.93%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:70%"></div>
+            </div>
+            <span>70</span>
+          </td>
+          <td class="target-cell">¥4.9</td>
+          <td style="color:#dc2626;font-weight:600">+7.9%</td>
+          <td style="color:#16a34a">¥4.22</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:12px">中</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">超低价格弹性大 · 今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 液冷铝材+光伏边框+机器人布局+三季报扭亏</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#19</td>
+          <td>
+            <div class="stock-name">北新建材</div>
+            <div class="stock-code">000786</div>
+          </td>
+          <td class="price-cell">¥16.24</td>
+          <td style="color:#dc2626">+10.03%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:62%"></div>
+            </div>
+            <span>62</span>
+          </td>
+          <td class="target-cell">¥17.63</td>
+          <td style="color:#dc2626;font-weight:600">+8.6%</td>
+          <td style="color:#16a34a">¥15.1</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:12px">中</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">换手率适中活跃 · 今日强势股↑0.0%</div>
+            <div class="catalyst-text">题材: 石膏板+建材+国企改革+并购重组</div>
+          </td>
+        </tr>
+        <tr class="rec-row">
+          <td class="rank-cell">#20</td>
+          <td>
+            <div class="stock-name">哈三联</div>
+            <div class="stock-code">002900</div>
+          </td>
+          <td class="price-cell">¥11.76</td>
+          <td style="color:#dc2626">+10.01%</td>
+          <td class="score-cell">
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:62%"></div>
+            </div>
+            <span>62</span>
+          </td>
+          <td class="target-cell">¥13.02</td>
+          <td style="color:#dc2626;font-weight:600">+10.7%</td>
+          <td style="color:#16a34a">¥10.94</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:12px">中</span></td>
+          <td class="reason-cell">
+            <div class="reason-tags">今日强势股↑0.0% · 中小盘弹性好</div>
+            <div class="catalyst-text">题材: 对乙酰氨基酚布洛芬片+创新药+化学制药</div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 短期上涨趋势股 -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🚀 短期上涨趋势股（2026年12月07日）</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">📈 趋势上涨股</div>
+        <div class="stat-value" style="color:#f59e0b;font-size:26px">20</div>
+        <div class="stat-sub">5日涨幅≥5%且今日续涨</div>
+      </div>
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">📊 平均5日涨幅</div>
+        <div class="stat-value" style="color:#dc2626;font-size:26px">+12.0%</div>
+        <div class="stat-sub">短期动能强劲</div>
+      </div>
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">🏦 北向加仓</div>
+        <div class="stat-value" style="color:#3b82f6;font-size:26px">0</div>
+        <div class="stat-sub">只获北向净买入</div>
+      </div>
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">🏛️ 机构抢筹</div>
+        <div class="stat-value" style="color:#8b5cf6;font-size:26px">0</div>
+        <div class="stat-sub">只龙虎榜机构买入</div>
+      </div>
+    </div>
+    <div style="margin-bottom:20px">
+      <div style="font-size:14px;font-weight:600;color:#374151;margin-bottom:10px">📊 趋势股涨幅对比（橙=5日涨幅 绿=今日涨幅）</div>
+      <div style="position:relative;height:260px">
+        <canvas id="risingChart"></canvas>
+      </div>
+    </div>
+    <p style="color:#64748b;font-size:13px;margin-bottom:12px">
+      筛选标准：近5日累涨≥5% · 今日仍在上涨 · 量比/资金/题材综合分析 · 非ST股
+    </p>
+    <div class="rec-table-wrap sticky-header">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th><th>股票</th><th>现价</th><th>今日涨幅</th>
+            <th>5日涨幅</th><th>量比</th><th>换手率</th><th>总市值</th>
+            <th>上涨标签</th><th>上涨原因分析</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr class="rising-row">
+              <td class="rank-cell">🥇</td>
+              <td>
+                <div class="stock-name">昆船智能</div>
+                <div class="stock-code">301311</div>
+              </td>
+              <td class="price-cell">¥20.2</td>
+              <td style="color:#dc2626;font-weight:700">+20.02%</td>
+              <td style="color:#f59e0b;font-weight:700">+20.0%</td>
+              <td>3.1x</td>
+              <td>9.2%</td>
+              <td>48亿</td>
+              <td><span class="rise-tag">烟草装备</span> <span class="rise-tag">机器人</span> <span class="rise-tag">智能物流</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">强势突破</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 烟草装备+机器人+智能物流+中船系<br>量能大幅放大（量比3.1x）<br>5日累涨20.0%，强势突破<br>换手率9.2%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">🥈</td>
+              <td>
+                <div class="stock-name">恒而达</div>
+                <div class="stock-code">300946</div>
+              </td>
+              <td class="price-cell">¥38.87</td>
+              <td style="color:#dc2626;font-weight:700">+20.01%</td>
+              <td style="color:#f59e0b;font-weight:700">+20.0%</td>
+              <td>3.0x</td>
+              <td>9.1%</td>
+              <td>29亿</td>
+              <td><span class="rise-tag">行星滚柱丝杠</span> <span class="rise-tag">人形机器人</span> <span class="rise-tag">滚动功能部件</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">强势突破</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 行星滚柱丝杠+人形机器人+滚动功能部件<br>量能大幅放大（量比3.0x）<br>5日累涨20.0%，强势突破<br>换手率9.1%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">🥉</td>
+              <td>
+                <div class="stock-name">华宝股份</div>
+                <div class="stock-code">300741</div>
+              </td>
+              <td class="price-cell">¥19.55</td>
+              <td style="color:#dc2626;font-weight:700">+20.01%</td>
+              <td style="color:#f59e0b;font-weight:700">+20.0%</td>
+              <td>0.9x</td>
+              <td>2.7%</td>
+              <td>120亿</td>
+              <td><span class="rise-tag">新型烟草</span> <span class="rise-tag">AI辅助调香</span> <span class="rise-tag">香精</span> <span class="rise-tag">强势突破</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 新型烟草+AI辅助调香+香精<br>5日累涨20.0%，强势突破</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#4</td>
+              <td>
+                <div class="stock-name">世纪鼎利</div>
+                <div class="stock-code">300050</div>
+              </td>
+              <td class="price-cell">¥5.83</td>
+              <td style="color:#dc2626;font-weight:700">+19.96%</td>
+              <td style="color:#f59e0b;font-weight:700">+20.0%</td>
+              <td>3.4x</td>
+              <td>10.1%</td>
+              <td>32亿</td>
+              <td><span class="rise-tag">华为海思</span> <span class="rise-tag">5G网络优化</span> <span class="rise-tag">职业教育</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 华为海思+5G网络优化+职业教育<br>量能大幅放大（量比3.4x）<br>5日涨20.0%，趋势向上<br>换手率10.1%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#5</td>
+              <td>
+                <div class="stock-name">民丰特纸</div>
+                <div class="stock-code">600235</div>
+              </td>
+              <td class="price-cell">¥5.67</td>
+              <td style="color:#dc2626;font-weight:700">+10.10%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>3.2x</td>
+              <td>9.7%</td>
+              <td>20亿</td>
+              <td><span class="rise-tag">卷烟纸</span> <span class="rise-tag">特种纸</span> <span class="rise-tag">国企改革</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 卷烟纸+特种纸+国企改革<br>量能大幅放大（量比3.2x）<br>5日涨10.1%，趋势向上<br>换手率9.7%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#6</td>
+              <td>
+                <div class="stock-name">华映科技</div>
+                <div class="stock-code">000536</div>
+              </td>
+              <td class="price-cell">¥4.37</td>
+              <td style="color:#dc2626;font-weight:700">+10.08%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>3.9x</td>
+              <td>11.8%</td>
+              <td>121亿</td>
+              <td><span class="rise-tag">显示面板</span> <span class="rise-tag">华为概念</span> <span class="rise-tag">诉讼执行和解</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 显示面板+华为概念+诉讼执行和解+福建国资<br>量能大幅放大（量比3.9x）<br>5日涨10.1%，趋势向上<br>换手率11.8%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#7</td>
+              <td>
+                <div class="stock-name">澳洋健康</div>
+                <div class="stock-code">002172</div>
+              </td>
+              <td class="price-cell">¥4.81</td>
+              <td style="color:#dc2626;font-weight:700">+10.07%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>4.4x</td>
+              <td>13.2%</td>
+              <td>37亿</td>
+              <td><span class="rise-tag">脑机接口</span> <span class="rise-tag">医疗服务</span> <span class="rise-tag">国资控股</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 脑机接口+医疗服务+国资控股+“羊”字辈<br>量能大幅放大（量比4.4x）<br>5日涨10.1%，趋势向上</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#8</td>
+              <td>
+                <div class="stock-name">京蓝科技</div>
+                <div class="stock-code">000711</div>
+              </td>
+              <td class="price-cell">¥4.48</td>
+              <td style="color:#dc2626;font-weight:700">+10.07%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>1.0x</td>
+              <td>3.0%</td>
+              <td>106亿</td>
+              <td><span class="rise-tag">铟靶新材</span> <span class="rise-tag">7N高纯铟</span> <span class="rise-tag">小金属</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 铟靶新材+7N高纯铟+小金属<br>5日涨10.1%，趋势向上<br>换手率3.0%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#9</td>
+              <td>
+                <div class="stock-name">古越龙山</div>
+                <div class="stock-code">600059</div>
+              </td>
+              <td class="price-cell">¥8.64</td>
+              <td style="color:#dc2626;font-weight:700">+10.06%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>3.0x</td>
+              <td>9.0%</td>
+              <td>79亿</td>
+              <td><span class="rise-tag">高端黄酒</span> <span class="rise-tag">全国化</span> <span class="rise-tag">年轻化</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 高端黄酒+全国化+年轻化<br>量能大幅放大（量比3.0x）<br>5日涨10.1%，趋势向上<br>换手率9.0%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#10</td>
+              <td>
+                <div class="stock-name">东易日盛</div>
+                <div class="stock-code">002713</div>
+              </td>
+              <td class="price-cell">¥7.99</td>
+              <td style="color:#dc2626;font-weight:700">+10.06%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>0.8x</td>
+              <td>2.4%</td>
+              <td>42亿</td>
+              <td><span class="rise-tag">算力运营</span> <span class="rise-tag">资产注入</span> <span class="rise-tag">5.4亿数据中心协议</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 算力运营+资产注入+5.4亿数据中心协议<br>5日涨10.1%，趋势向上</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#11</td>
+              <td>
+                <div class="stock-name">伟星新材</div>
+                <div class="stock-code">002372</div>
+              </td>
+              <td class="price-cell">¥8.65</td>
+              <td style="color:#dc2626;font-weight:700">+10.05%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>0.7x</td>
+              <td>2.2%</td>
+              <td>127亿</td>
+              <td><span class="rise-tag">城市地下管网</span> <span class="rise-tag">塑料管道</span> <span class="rise-tag">高股息</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 城市地下管网+塑料管道+高股息<br>5日涨10.1%，趋势向上</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#12</td>
+              <td>
+                <div class="stock-name">家家悦</div>
+                <div class="stock-code">603708</div>
+              </td>
+              <td class="price-cell">¥11.06</td>
+              <td style="color:#dc2626;font-weight:700">+10.05%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>2.4x</td>
+              <td>7.1%</td>
+              <td>68亿</td>
+              <td><span class="rise-tag">连锁超市经营</span> <span class="rise-tag">生鲜食品</span> <span class="rise-tag">AI应用</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 连锁超市经营+生鲜食品+AI应用<br>量能大幅放大（量比2.4x）<br>5日涨10.1%，趋势向上<br>换手率7.1%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#13</td>
+              <td>
+                <div class="stock-name">西安饮食</div>
+                <div class="stock-code">000721</div>
+              </td>
+              <td class="price-cell">¥6.24</td>
+              <td style="color:#dc2626;font-weight:700">+10.05%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.1%</td>
+              <td>2.1x</td>
+              <td>6.2%</td>
+              <td>32亿</td>
+              <td><span class="rise-tag">中华老字号</span> <span class="rise-tag">中餐申遗</span> <span class="rise-tag">国企改革</span> <span class="rise-tag">放量上攻</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 中华老字号+中餐申遗+国企改革<br>量能大幅放大（量比2.1x）<br>5日涨10.1%，趋势向上<br>换手率6.2%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#14</td>
+              <td>
+                <div class="stock-name">晶科科技</div>
+                <div class="stock-code">601778</div>
+              </td>
+              <td class="price-cell">¥2.96</td>
+              <td style="color:#dc2626;font-weight:700">+10.04%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.0%</td>
+              <td>1.8x</td>
+              <td>5.3%</td>
+              <td>110亿</td>
+              <td><span class="rise-tag">算力租赁</span> <span class="rise-tag">绿色算力</span> <span class="rise-tag">算电协同</span> <span class="rise-tag">温和放量</span> <span class="rise-tag">趋势向上</span> <span class="rise-tag">中小盘弹性</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 算力租赁+绿色算力+算电协同<br>5日涨10.0%，趋势向上<br>换手率5.3%，流动性活跃</div></td>
+            </tr>
+            <tr class="rising-row">
+              <td class="rank-cell">#15</td>
+              <td>
+                <div class="stock-name">岩山科技</div>
+                <div class="stock-code">002195</div>
+              </td>
+              <td class="price-cell">¥5.7</td>
+              <td style="color:#dc2626;font-weight:700">+10.04%</td>
+              <td style="color:#f59e0b;font-weight:700">+10.0%</td>
+              <td>0.7x</td>
+              <td>2.0%</td>
+              <td>320亿</td>
+              <td><span class="rise-tag">脑机接口</span> <span class="rise-tag">脑电大模型</span> <span class="rise-tag">睡眠仪</span> <span class="rise-tag">趋势向上</span></td>
+              <td class="reason-cell"><div style="font-size:12px;color:#475569">题材驱动: 脑机接口+脑电大模型+睡眠仪<br>5日涨10.0%，趋势向上</div></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 可建仓股票推荐 -->
+  
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🏗️ 可建仓股票推荐（2026年12月07日）</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">🏗️ 可建仓标的</div>
+        <div class="stat-value" style="color:#7c3aed;font-size:26px">15</div>
+        <div class="stat-sub">满足建仓条件</div>
+      </div>
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">🟢 高信心</div>
+        <div class="stat-value" style="color:#16a34a;font-size:26px">0</div>
+        <div class="stat-sub">只强烈推荐</div>
+      </div>
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">📊 平均风险收益比</div>
+        <div class="stat-value" style="color:#3b82f6;font-size:26px">1.4:1</div>
+        <div class="stat-sub">收益/风险比</div>
+      </div>
+      <div class="stat-card" style="padding:14px">
+        <div class="stat-label">💡 建仓原则</div>
+        <div class="stat-value" style="color:#f59e0b;font-size:14px">分批·低吸·控仓</div>
+        <div class="stat-sub">不追高·设止损</div>
+      </div>
+    </div>
+    <div style="margin-bottom:20px">
+      <div style="font-size:14px;font-weight:600;color:#374151;margin-bottom:10px">📊 建仓股评分 & 风险收益比</div>
+      <div style="position:relative;height:260px">
+        <canvas id="positionChart"></canvas>
+      </div>
+    </div>
+    <p style="color:#64748b;font-size:13px;margin-bottom:12px">
+      建仓标准：价格相对低位 · 非追高 · 有催化支撑 · 风险收益比≥1.5 · 按综合评分降序
+    </p>
+    <div class="rec-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th><th>股票</th><th>现价</th><th>今日涨跌</th>
+            <th>建仓评分</th><th>入场价</th><th>加仓价</th><th>目标价</th>
+            <th>止损价</th><th>建议仓位</th><th>风险收益比</th><th>单票最大亏损</th><th>信心</th>
+            <th>推荐理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr class="pos-row">
+              <td class="rank-cell">🥇</td>
+              <td>
+                <div class="stock-name">伟星新材</div>
+                <div class="stock-code">002372</div>
+              </td>
+              <td class="price-cell">¥8.65</td>
+              <td style="color:#dc2626">+10.05%</td>
+              <td style="background:#dcfce7;border:1px solid #86efac;border-radius:6px;text-align:center;font-weight:700;color:#16a34a;padding:4px 8px">
+                84
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥8.13</td>
+              <td style="color:#3b82f6">¥8.22</td>
+              <td style="color:#dc2626;font-weight:600">¥9.2</td>
+              <td style="color:#16a34a">¥7.48</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5%)</td>
+              <td style="font-weight:700;color:#d97706">0.5:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥400 <span style="font-size:11px">(8.0%)</span></td>
+              <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:11px">中</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">回调建仓</span> <span class="pos-tag">题材共振</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">低价区间，建仓成本可控<br>换手率2.2%温和，筹码稳定<br>涨停回调后可关注低吸机会<br>当日强势题材驱动: 城市地下管网+塑料管道+高股息<br>短期趋势确立(5日+10.1%)，趋势跟随<br>PE(TTM)18.6倍估值合理<br>PB 2.9倍破净风险低<br>中小盘弹性充足</div>
+                <div style="color:#dc2626;font-size:11px;margin-top:3px">⚠ 今日涨停，切勿追高，等回调再考虑建仓</div>
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">🥈</td>
+              <td>
+                <div class="stock-name">京蓝科技</div>
+                <div class="stock-code">000711</div>
+              </td>
+              <td class="price-cell">¥4.48</td>
+              <td style="color:#dc2626">+10.07%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                74
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.21</td>
+              <td style="color:#3b82f6">¥4.26</td>
+              <td style="color:#dc2626;font-weight:600">¥5.02</td>
+              <td style="color:#16a34a">¥3.87</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5%)</td>
+              <td style="font-weight:700;color:#d97706">0.9:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥404 <span style="font-size:11px">(8.1%)</span></td>
+              <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:11px">中</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">回调建仓</span> <span class="pos-tag">题材共振</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率3.0%温和，筹码稳定<br>涨停回调后可关注低吸机会<br>当日强势题材驱动: 铟靶新材+7N高纯铟+小金属<br>短期趋势确立(5日+10.1%)，趋势跟随<br>中小盘弹性充足</div>
+                <div style="color:#dc2626;font-size:11px;margin-top:3px">⚠ 今日涨停，切勿追高，等回调再考虑建仓</div>
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">🥉</td>
+              <td>
+                <div class="stock-name">潮宏基</div>
+                <div class="stock-code">002345</div>
+              </td>
+              <td class="price-cell">¥8.44</td>
+              <td style="color:#dc2626">+6.97%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                72
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥8.44</td>
+              <td style="color:#3b82f6">¥8.02</td>
+              <td style="color:#dc2626;font-weight:600">¥9.87</td>
+              <td style="color:#16a34a">¥7.76</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">轻仓(15-20%)</td>
+              <td style="font-weight:700;color:green">2.1:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥1,410 <span style="font-size:11px">(8.1%)</span></td>
+              <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:11px">中</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">追涨谨慎</span> <span class="pos-tag">行业龙头</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">低价区间，建仓成本可控<br>换手率3.5%温和，筹码稳定<br>行业领涨: 纺织服饰(+0.0%)<br>PE(TTM)10.5倍估值合理<br>PB 2.0倍破净风险低<br>中小盘弹性充足</div>
+                <div style="color:#dc2626;font-size:11px;margin-top:3px">⚠ 涨幅偏大，建议轻仓试探</div>
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#4</td>
+              <td>
+                <div class="stock-name">东易日盛</div>
+                <div class="stock-code">002713</div>
+              </td>
+              <td class="price-cell">¥7.99</td>
+              <td style="color:#dc2626">+10.06%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                71
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥7.51</td>
+              <td style="color:#3b82f6">¥7.59</td>
+              <td style="color:#dc2626;font-weight:600">¥8.52</td>
+              <td style="color:#16a34a">¥6.91</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5%)</td>
+              <td style="font-weight:700;color:#d97706">0.5:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥399 <span style="font-size:11px">(8.0%)</span></td>
+              <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:11px">中</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">回调建仓</span> <span class="pos-tag">题材共振</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">低价区间，建仓成本可控<br>换手率2.4%温和，筹码稳定<br>涨停回调后可关注低吸机会<br>当日强势题材驱动: 算力运营+资产注入+5.4亿数据中心协议<br>短期趋势确立(5日+10.1%)，趋势跟随<br>中小盘弹性充足</div>
+                <div style="color:#dc2626;font-size:11px;margin-top:3px">⚠ 今日涨停，切勿追高，等回调再考虑建仓 · PE(170)偏高，估值风险需注意</div>
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#5</td>
+              <td>
+                <div class="stock-name">贵州轮胎</div>
+                <div class="stock-code">000589</div>
+              </td>
+              <td class="price-cell">¥3.95</td>
+              <td style="color:#dc2626">+2.60%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥3.95</td>
+              <td style="color:#3b82f6">¥3.75</td>
+              <td style="color:#dc2626;font-weight:600">¥4.35</td>
+              <td style="color:#16a34a">¥3.67</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:#d97706">1.4:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥531 <span style="font-size:11px">(7.1%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率1.6%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)9.0倍估值合理<br>PB 0.7倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#6</td>
+              <td>
+                <div class="stock-name">华邦健康</div>
+                <div class="stock-code">002004</div>
+              </td>
+              <td class="price-cell">¥4.08</td>
+              <td style="color:#dc2626">+2.51%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.08</td>
+              <td style="color:#3b82f6">¥3.88</td>
+              <td style="color:#dc2626;font-weight:600">¥4.67</td>
+              <td style="color:#16a34a">¥3.79</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:green">2.0:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥533 <span style="font-size:11px">(7.1%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率2.0%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)14.1倍估值合理<br>PB 0.8倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#7</td>
+              <td>
+                <div class="stock-name">华帝股份</div>
+                <div class="stock-code">002035</div>
+              </td>
+              <td class="price-cell">¥4.1</td>
+              <td style="color:#dc2626">+2.50%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.1</td>
+              <td style="color:#3b82f6">¥3.89</td>
+              <td style="color:#dc2626;font-weight:600">¥4.66</td>
+              <td style="color:#16a34a">¥3.81</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:#d97706">1.9:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥530 <span style="font-size:11px">(7.1%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率3.0%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)21.6倍估值合理<br>PB 0.9倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#8</td>
+              <td>
+                <div class="stock-name">广东建工</div>
+                <div class="stock-code">002060</div>
+              </td>
+              <td class="price-cell">¥2.93</td>
+              <td style="color:#dc2626">+2.45%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥2.93</td>
+              <td style="color:#3b82f6">¥2.78</td>
+              <td style="color:#dc2626;font-weight:600">¥3.23</td>
+              <td style="color:#16a34a">¥2.72</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:#d97706">1.4:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥537 <span style="font-size:11px">(7.2%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率1.2%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)13.6倍估值合理<br>PB 0.8倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#9</td>
+              <td>
+                <div class="stock-name">红旗连锁</div>
+                <div class="stock-code">002697</div>
+              </td>
+              <td class="price-cell">¥4.65</td>
+              <td style="color:#dc2626">+2.42%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.65</td>
+              <td style="color:#3b82f6">¥4.42</td>
+              <td style="color:#dc2626;font-weight:600">¥5.41</td>
+              <td style="color:#16a34a">¥4.32</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:green">2.3:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥532 <span style="font-size:11px">(7.1%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率2.3%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)13.5倍估值合理<br>PB 1.3倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#10</td>
+              <td>
+                <div class="stock-name">新乡化纤</div>
+                <div class="stock-code">000949</div>
+              </td>
+              <td class="price-cell">¥4.49</td>
+              <td style="color:#dc2626">+1.81%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.49</td>
+              <td style="color:#3b82f6">¥4.27</td>
+              <td style="color:#dc2626;font-weight:600">¥5.15</td>
+              <td style="color:#16a34a">¥4.18</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:green">2.1:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥518 <span style="font-size:11px">(6.9%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率2.2%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)12.2倍估值合理<br>PB 1.0倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#11</td>
+              <td>
+                <div class="stock-name">富春环保</div>
+                <div class="stock-code">002479</div>
+              </td>
+              <td class="price-cell">¥4.92</td>
+              <td style="color:#dc2626">+1.65%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.92</td>
+              <td style="color:#3b82f6">¥4.67</td>
+              <td style="color:#dc2626;font-weight:600">¥5.68</td>
+              <td style="color:#16a34a">¥4.58</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:green">2.2:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥518 <span style="font-size:11px">(6.9%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率1.1%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)9.8倍估值合理<br>PB 0.9倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#12</td>
+              <td>
+                <div class="stock-name">报 喜 鸟</div>
+                <div class="stock-code">002154</div>
+              </td>
+              <td class="price-cell">¥3.24</td>
+              <td style="color:#dc2626">+1.57%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥3.24</td>
+              <td style="color:#3b82f6">¥3.08</td>
+              <td style="color:#dc2626;font-weight:600">¥3.56</td>
+              <td style="color:#16a34a">¥3.01</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:#d97706">1.4:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥532 <span style="font-size:11px">(7.1%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率2.6%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)11.5倍估值合理<br>PB 1.0倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#13</td>
+              <td>
+                <div class="stock-name">仁和药业</div>
+                <div class="stock-code">000650</div>
+              </td>
+              <td class="price-cell">¥4.74</td>
+              <td style="color:#dc2626">+1.50%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                69
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.74</td>
+              <td style="color:#3b82f6">¥4.5</td>
+              <td style="color:#dc2626;font-weight:600">¥5.51</td>
+              <td style="color:#16a34a">¥4.41</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">试探仓(5-10%)</td>
+              <td style="font-weight:700;color:green">2.3:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥522 <span style="font-size:11px">(7.0%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">右侧启动</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">超低价位，弹性空间大<br>换手率1.0%温和，筹码稳定<br>温和上涨初启动，右侧建仓窗口<br>PE(TTM)17.2倍估值合理<br>PB 1.1倍破净风险低<br>中小盘弹性充足</div>
+                
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#14</td>
+              <td>
+                <div class="stock-name">北新建材</div>
+                <div class="stock-code">000786</div>
+              </td>
+              <td class="price-cell">¥16.24</td>
+              <td style="color:#dc2626">+10.03%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                68
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥15.1</td>
+              <td style="color:#3b82f6">¥15.43</td>
+              <td style="color:#dc2626;font-weight:600">¥17.14</td>
+              <td style="color:#16a34a">¥13.74</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">观察仓(2%)</td>
+              <td style="font-weight:700;color:#d97706">0.4:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥180 <span style="font-size:11px">(9.0%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">回调建仓</span> <span class="pos-tag">题材共振</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">换手率3.2%温和，筹码稳定<br>涨停回调后可关注低吸机会<br>当日强势题材驱动: 石膏板+建材+国企改革+并购重组<br>短期趋势确立(5日+10.0%)，趋势跟随<br>PE(TTM)12.4倍估值合理<br>PB 1.0倍破净风险低</div>
+                <div style="color:#dc2626;font-size:11px;margin-top:3px">⚠ 今日涨停，切勿追高，等回调再考虑建仓</div>
+                
+                
+              </td>
+            </tr>
+            <tr class="pos-row">
+              <td class="rank-cell">#15</td>
+              <td>
+                <div class="stock-name">远 望 谷</div>
+                <div class="stock-code">002161</div>
+              </td>
+              <td class="price-cell">¥5.06</td>
+              <td style="color:#dc2626">+10.00%</td>
+              <td style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;text-align:center;font-weight:700;color:#a16207;padding:4px 8px">
+                66
+              </td>
+              <td style="font-weight:600;color:#0f172a">¥4.71</td>
+              <td style="color:#3b82f6">¥4.81</td>
+              <td style="color:#dc2626;font-weight:600">¥5.23</td>
+              <td style="color:#16a34a">¥4.29</td>
+              <td style="font-weight:600;color:#7c3aed;font-size:12px">观察仓(2%)</td>
+              <td style="font-weight:700;color:#d97706">0.2:1</td>
+              <td style="color:#16a34a;font-size:12px;font-weight:600">¥178 <span style="font-size:11px">(8.9%)</span></td>
+              <td><span style="background:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:11px">低</span></td>
+              <td class="reason-cell" style="max-width:220px">
+                <span class="pos-tag">缩量蓄势</span> <span class="pos-tag">回调建仓</span> <span class="pos-tag">题材共振</span>
+                <div style="font-size:12px;color:#374151;margin-top:3px">低价区间，建仓成本可控<br>换手率2.7%温和，筹码稳定<br>涨停回调后可关注低吸机会<br>当日强势题材驱动: 拟收购光泰通信+AI+RFID+消费物联网<br>PB 2.7倍破净风险低<br>中小盘弹性充足</div>
+                <div style="color:#dc2626;font-size:11px;margin-top:3px">⚠ 今日涨停，切勿追高，等回调再考虑建仓</div>
+                
+                
+              </td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 免责声明（强化版） -->
+  <div class="disclaimer">
+    ⚠️ <strong>重要免责声明：</strong><br>
+    1. 本报告由AI系统基于公开市场数据自动生成，<strong>仅为数据分析参考，不构成任何投资建议</strong>，据此操作风险自担。<br>
+    2. 报告中"目标价""预期涨幅""风险收益比"均为模型估算，<strong>模拟测算收益不代表实际收益，过往表现不预示未来</strong>。<br>
+    3. 股市有风险，投资需谨慎。请结合自身风险承受能力独立决策。<br>
+    4. 本报告不面向特定投资者，如对外分享需增加合规提示。<br>
+    5. 数据来源：东方财富/同花顺/腾讯财经公开数据接口，可能存在延迟或缺失。<br>
+    6. <strong>投资有风险，入市需谨慎。历史数据不代表未来表现。</strong>
+  </div>
+
+  <div class="footer">
+    生成时间：2026-12-07 17:51:05 · 数据来源：东方财富/同花顺/腾讯财经
+  </div>
+
+</div>
+
+<script>
+// ===== 统计卡片展开 / 折叠 =====
+function togglePanel(panelId, cardEl) {
+  var panel = document.getElementById(panelId);
+  if (!panel) return;
+  var isOpen = panel.classList.contains('show');
+  // 关闭所有其他面板
+  document.querySelectorAll('.expand-panel.show').forEach(function(p) {
+    p.classList.remove('show');
+  });
+  document.querySelectorAll('.stat-card-clickable.open').forEach(function(c) {
+    c.classList.remove('open');
+  });
+  if (!isOpen) {
+    panel.classList.add('show');
+    cardEl.classList.add('open');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// 行业涨跌图
+const industryCtx = document.getElementById('industryChart').getContext('2d');
+new Chart(industryCtx, {
+  type: 'bar',
+  data: {
+    labels: ["航空机场", "铁路公路", "物流", "水泥", "公用事业", "电力", "农林牧渔", "纺织服饰", "煤炭", "食品饮料", "家居用品", "通信设备", "航运港口", "房地产开发", "塑料"],
+    datasets: [{
+      label: '涨跌幅%',
+      data: [1.42, -0.15, 0.05, 0.2, -0.01, -0.11, 0.01, 0.04, 0.62, 2.21, 0.61, -3.45, 1.81, 0.01, -2.67],
+      backgroundColor: ["#dc2626", "#16a34a", "#dc2626", "#dc2626", "#16a34a", "#16a34a", "#dc2626", "#dc2626", "#dc2626", "#dc2626", "#dc2626", "#16a34a", "#dc2626", "#dc2626", "#16a34a"],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { font: { size: 10 }, maxRotation: 45 } },
+      y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// 题材热度图
+const tagCtx = document.getElementById('tagChart').getContext('2d');
+new Chart(tagCtx, {
+  type: 'bar',
+  data: {
+    labels: ["国企改革", "脑机接口", "量子科技", "人形机器人", "大消费", "AI应用", "华为昇腾", "机器人", "医疗服务", "股份回购", "华为概念", "高端黄酒", "全国化", "年轻化", "石膏板", "建材", "并购重组", "建筑涂料", "工业涂料", "商业航天"],
+    datasets: [{
+      label: '出现次数',
+      data: [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      backgroundColor: 'rgba(245, 158, 11, 0.7)',
+      borderColor: 'rgba(245, 158, 11, 1)',
+      borderWidth: 1,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#f1f5f9' } },
+      y: { ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// 短期上涨趋势图
+const risingCtx = document.getElementById('risingChart');
+if (risingCtx) {
+  new Chart(risingCtx.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ["昆船智能", "恒而达", "华宝股份", "世纪鼎利", "民丰特纸", "华映科技", "澳洋健康", "京蓝科技", "古越龙山", "东易日盛", "伟星新材", "家家悦", "西安饮食", "晶科科技", "岩山科技"],
+      datasets: [
+        {
+          label: '5日涨幅%',
+          data: [20.02, 20.01, 20.01, 19.96, 10.1, 10.08, 10.07, 10.07, 10.06, 10.06, 10.05, 10.05, 10.05, 10.04, 10.04],
+          backgroundColor: 'rgba(245, 158, 11, 0.75)',
+          borderColor: 'rgba(245, 158, 11, 1)',
+          borderWidth: 1,
+          borderRadius: 4,
+          order: 2,
+        },
+        {
+          label: '今日涨幅%',
+          data: [20.02, 20.01, 20.01, 19.96, 10.1, 10.08, 10.07, 10.07, 10.06, 10.06, 10.05, 10.05, 10.05, 10.04, 10.04],
+          backgroundColor: 'rgba(22, 163, 74, 0.65)',
+          borderColor: 'rgba(22, 163, 74, 1)',
+          borderWidth: 1,
+          borderRadius: 4,
+          order: 1,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { size: 12 } } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+      },
+      scales: {
+        x: { ticks: { font: { size: 10 }, maxRotation: 30 } },
+        y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%' } }
+      }
+    }
+  });
+}
+
+// 可建仓股票评分 & 风险收益比 & 目标空间图
+const posCtx = document.getElementById('positionChart');
+if (posCtx) {
+  new Chart(posCtx.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ["伟星新材", "京蓝科技", "潮宏基", "东易日盛", "贵州轮胎", "华邦健康", "华帝股份", "广东建工", "红旗连锁", "新乡化纤", "富春环保", "报 喜 鸟", "仁和药业", "北新建材", "远 望 谷"],
+      datasets: [
+        {
+          label: '建仓评分',
+          data: [84, 74, 72, 71, 69, 69, 69, 69, 69, 69, 69, 69, 69, 68, 66],
+          backgroundColor: 'rgba(124, 58, 237, 0.7)',
+          borderColor: 'rgba(124, 58, 237, 1)',
+          borderWidth: 1,
+          borderRadius: 4,
+          yAxisID: 'y',
+          order: 3,
+        },
+        {
+          label: '目标空间%',
+          data: [13.2, 19.2, 16.9, 13.4, 10.1, 14.5, 13.7, 10.2, 16.3, 14.7, 15.4, 9.9, 16.2, 13.5, 11.0],
+          backgroundColor: 'rgba(22, 163, 74, 0.5)',
+          borderColor: 'rgba(22, 163, 74, 1)',
+          borderWidth: 1,
+          borderRadius: 4,
+          yAxisID: 'y',
+          order: 2,
+        },
+        {
+          label: '风险收益比',
+          data: [0.5, 0.9, 2.1, 0.5, 1.4, 2.0, 1.9, 1.4, 2.3, 2.1, 2.2, 1.4, 2.3, 0.4, 0.2],
+          type: 'line',
+          borderColor: 'rgba(245, 158, 11, 1)',
+          backgroundColor: 'rgba(245, 158, 11, 0.15)',
+          borderWidth: 2,
+          pointRadius: 5,
+          pointBackgroundColor: 'rgba(245, 158, 11, 1)',
+          fill: true,
+          yAxisID: 'y1',
+          order: 1,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { size: 12 } } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y } }
+      },
+      scales: {
+        x: { ticks: { font: { size: 10 }, maxRotation: 30 } },
+        y: { position: 'left', grid: { color: '#f1f5f9' }, title: { display: true, text: '评分', font: { size: 11 } } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '风险收益比', font: { size: 11 } } }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
