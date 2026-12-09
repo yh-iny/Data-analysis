@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-09",
+  "position_stocks": [
+    {
+      "code": "002339",
+      "name": "积成电子",
+      "price": 6.46,
+      "entry_price": 6.07,
+      "target_price": 6.89,
+      "stop_loss": 5.58,
+      "score": 76
+    },
+    {
+      "code": "000905",
+      "name": "厦门港务",
+      "price": 8.46,
+      "entry_price": 7.95,
+      "target_price": 8.99,
+      "stop_loss": 7.31,
+      "score": 75
+    },
+    {
+      "code": "000592",
+      "name": "平潭发展",
+      "price": 6.59,
+      "entry_price": 6.19,
+      "target_price": 7.13,
+      "stop_loss": 5.69,
+      "score": 73
+    },
+    {
+      "code": "000721",
+      "name": "西安饮食",
+      "price": 7.55,
+      "entry_price": 7.1,
+      "target_price": 8.18,
+      "stop_loss": 6.53,
+      "score": 71
+    },
+    {
+      "code": "002958",
+      "name": "青农商行",
+      "price": 2.95,
+      "entry_price": 2.95,
+      "target_price": 3.43,
+      "stop_loss": 2.74,
+      "score": 69
+    },
+    {
+      "code": "002839",
+      "name": "张家港行",
+      "price": 4.24,
+      "entry_price": 4.24,
+      "target_price": 4.91,
+      "stop_loss": 3.94,
+      "score": 69
+    },
+    {
+      "code": "002540",
+      "name": "亚太科技",
+      "price": 4.56,
+      "entry_price": 4.56,
+      "target_price": 5.04,
+      "stop_loss": 4.24,
+      "score": 69
+    },
+    {
+      "code": "002249",
+      "name": "大洋电机",
+      "price": 6.43,
+      "entry_price": 6.43,
+      "target_price": 7.29,
+      "stop_loss": 5.98,
+      "score": 66
+    },
+    {
+      "code": "002033",
+      "name": "丽江股份",
+      "price": 8.55,
+      "entry_price": 8.55,
+      "target_price": 9.43,
+      "stop_loss": 7.95,
+      "score": 66
+    },
+    {
+      "code": "000680",
+      "name": "山推股份",
+      "price": 8.12,
+      "entry_price": 8.12,
+      "target_price": 8.98,
+      "stop_loss": 7.55,
+      "score": 66
+    },
+    {
+      "code": "000830",
+      "name": "鲁西化工",
+      "price": 9.9,
+      "entry_price": 9.9,
+      "target_price": 11.56,
+      "stop_loss": 9.21,
+      "score": 66
+    },
+    {
+      "code": "002054",
+      "name": "德美化工",
+      "price": 6.24,
+      "entry_price": 6.24,
+      "target_price": 7.24,
+      "stop_loss": 5.8,
+      "score": 66
+    },
+    {
+      "code": "002668",
+      "name": "TCL智家",
+      "price": 10.0,
+      "entry_price": 10.0,
+      "target_price": 11.41,
+      "stop_loss": 9.3,
+      "score": 66
+    },
+    {
+      "code": "002746",
+      "name": "仙坛股份",
+      "price": 5.87,
+      "entry_price": 5.87,
+      "target_price": 6.84,
+      "stop_loss": 5.46,
+      "score": 66
+    },
+    {
+      "code": "002563",
+      "name": "森马服饰",
+      "price": 6.37,
+      "entry_price": 6.37,
+      "target_price": 7.08,
+      "stop_loss": 5.92,
+      "score": 66
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "002339",
+      "name": "积成电子",
+      "price": 6.46,
+      "target_price": 7.34,
+      "stop_loss": 6.01,
+      "score": 97
+    },
+    {
+      "code": "000905",
+      "name": "厦门港务",
+      "price": 8.46,
+      "target_price": 9.78,
+      "stop_loss": 7.87,
+      "score": 97
+    },
+    {
+      "code": "000428",
+      "name": "华天酒店",
+      "price": 3.75,
+      "target_price": 4.42,
+      "stop_loss": 3.49,
+      "score": 85
+    },
+    {
+      "code": "002076",
+      "name": "星光股份",
+      "price": 2.46,
+      "target_price": 2.87,
+      "stop_loss": 2.29,
+      "score": 85
+    },
+    {
+      "code": "000721",
+      "name": "西安饮食",
+      "price": 7.55,
+      "target_price": 8.78,
+      "stop_loss": 7.02,
+      "score": 82
+    },
+    {
+      "code": "000592",
+      "name": "平潭发展",
+      "price": 6.59,
+      "target_price": 7.69,
+      "stop_loss": 6.13,
+      "score": 82
+    },
+    {
+      "code": "002467",
+      "name": "二六三",
+      "price": 5.07,
+      "target_price": 5.68,
+      "stop_loss": 4.72,
+      "score": 77
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "price": 14.36,
+      "target_price": 15.23,
+      "stop_loss": 13.35,
+      "score": 72
+    },
+    {
+      "code": "002657",
+      "name": "中科金财",
+      "price": 15.4,
+      "target_price": 16.95,
+      "stop_loss": 14.32,
+      "score": 72
+    },
+    {
+      "code": "003005",
+      "name": "竞业达",
+      "price": 13.98,
+      "target_price": 15.52,
+      "stop_loss": 13.0,
+      "score": 72
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 15.87,
+      "target_price": 17.63,
+      "stop_loss": 14.76,
+      "score": 72
+    },
+    {
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "price": 11.92,
+      "target_price": 13.18,
+      "stop_loss": 11.09,
+      "score": 72
+    },
+    {
+      "code": "000521",
+      "name": "长虹美菱",
+      "price": 6.68,
+      "target_price": 7.24,
+      "stop_loss": 6.21,
+      "score": 67
+    },
+    {
+      "code": "002456",
+      "name": "欧菲光",
+      "price": 6.36,
+      "target_price": 6.82,
+      "stop_loss": 5.91,
+      "score": 67
+    },
+    {
+      "code": "000066",
+      "name": "中国长城",
+      "price": 14.61,
+      "target_price": 15.74,
+      "stop_loss": 13.59,
+      "score": 62
+    },
+    {
+      "code": "002724",
+      "name": "海洋王",
+      "price": 10.44,
+      "target_price": 11.34,
+      "stop_loss": 9.71,
+      "score": 62
+    },
+    {
+      "code": "002786",
+      "name": "银宝山新",
+      "price": 7.04,
+      "target_price": 7.76,
+      "stop_loss": 6.55,
+      "score": 62
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "price": 14.76,
+      "target_price": 16.3,
+      "stop_loss": 13.73,
+      "score": 62
+    },
+    {
+      "code": "000720",
+      "name": "新能泰山",
+      "price": 3.19,
+      "target_price": 3.4,
+      "stop_loss": 2.97,
+      "score": 60
+    },
+    {
+      "code": "002358",
+      "name": "森源电气",
+      "price": 4.67,
+      "target_price": 5.02,
+      "stop_loss": 4.34,
+      "score": 60
+    }
+  ]
+}
