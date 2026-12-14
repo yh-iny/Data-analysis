@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-14",
+  "position_stocks": [
+    {
+      "code": "003039",
+      "name": "顺控发展",
+      "price": 13.19,
+      "entry_price": 12.4,
+      "target_price": 14.06,
+      "stop_loss": 11.41,
+      "score": 80
+    },
+    {
+      "code": "600223",
+      "name": "福瑞达",
+      "price": 6.13,
+      "entry_price": 5.76,
+      "target_price": 6.82,
+      "stop_loss": 5.3,
+      "score": 80
+    },
+    {
+      "code": "002010",
+      "name": "传化智联",
+      "price": 4.73,
+      "entry_price": 4.45,
+      "target_price": 5.27,
+      "stop_loss": 4.09,
+      "score": 77
+    },
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "price": 2.62,
+      "entry_price": 2.46,
+      "target_price": 2.8,
+      "stop_loss": 2.26,
+      "score": 74
+    },
+    {
+      "code": "600719",
+      "name": "大连热电",
+      "price": 6.78,
+      "entry_price": 6.31,
+      "target_price": 7.24,
+      "stop_loss": 5.74,
+      "score": 68
+    },
+    {
+      "code": "600475",
+      "name": "华光环能",
+      "price": 11.54,
+      "entry_price": 10.73,
+      "target_price": 12.18,
+      "stop_loss": 9.76,
+      "score": 67
+    },
+    {
+      "code": "600726",
+      "name": "华电能源",
+      "price": 4.6,
+      "entry_price": 4.28,
+      "target_price": 4.91,
+      "stop_loss": 3.89,
+      "score": 66
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "price": 8.94,
+      "entry_price": 8.31,
+      "target_price": 9.47,
+      "stop_loss": 7.56,
+      "score": 66
+    },
+    {
+      "code": "600821",
+      "name": "金开新能",
+      "price": 5.4,
+      "entry_price": 5.02,
+      "target_price": 5.75,
+      "stop_loss": 4.57,
+      "score": 66
+    },
+    {
+      "code": "605011",
+      "name": "杭州热电",
+      "price": 17.56,
+      "entry_price": 16.33,
+      "target_price": 17.96,
+      "stop_loss": 14.86,
+      "score": 66
+    },
+    {
+      "code": "603158",
+      "name": "腾龙股份",
+      "price": 9.17,
+      "entry_price": 8.53,
+      "target_price": 9.67,
+      "stop_loss": 7.76,
+      "score": 64
+    },
+    {
+      "code": "001896",
+      "name": "豫能控股",
+      "price": 9.37,
+      "entry_price": 8.71,
+      "target_price": 9.64,
+      "stop_loss": 7.93,
+      "score": 61
+    },
+    {
+      "code": "600173",
+      "name": "卧龙新能",
+      "price": 5.52,
+      "entry_price": 5.13,
+      "target_price": 5.74,
+      "stop_loss": 4.67,
+      "score": 60
+    },
+    {
+      "code": "603191",
+      "name": "望变电气",
+      "price": 13.53,
+      "entry_price": 12.58,
+      "target_price": 14.45,
+      "stop_loss": 11.45,
+      "score": 59
+    },
+    {
+      "code": "000572",
+      "name": "海马汽车",
+      "price": 3.1,
+      "entry_price": 2.88,
+      "target_price": 3.19,
+      "stop_loss": 2.62,
+      "score": 58
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "000572",
+      "name": "海马汽车",
+      "price": 3.1,
+      "target_price": 3.62,
+      "stop_loss": 2.88,
+      "score": 85
+    },
+    {
+      "code": "002010",
+      "name": "传化智联",
+      "price": 4.73,
+      "target_price": 5.47,
+      "stop_loss": 4.4,
+      "score": 85
+    },
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "price": 2.62,
+      "target_price": 2.97,
+      "stop_loss": 2.44,
+      "score": 85
+    },
+    {
+      "code": "001896",
+      "name": "豫能控股",
+      "price": 9.37,
+      "target_price": 11.1,
+      "stop_loss": 8.71,
+      "score": 82
+    },
+    {
+      "code": "600173",
+      "name": "卧龙新能",
+      "price": 5.52,
+      "target_price": 6.46,
+      "stop_loss": 5.13,
+      "score": 82
+    },
+    {
+      "code": "600223",
+      "name": "福瑞达",
+      "price": 6.13,
+      "target_price": 6.88,
+      "stop_loss": 5.7,
+      "score": 82
+    },
+    {
+      "code": "600821",
+      "name": "金开新能",
+      "price": 5.4,
+      "target_price": 6.18,
+      "stop_loss": 5.02,
+      "score": 82
+    },
+    {
+      "code": "603158",
+      "name": "腾龙股份",
+      "price": 9.17,
+      "target_price": 10.5,
+      "stop_loss": 8.53,
+      "score": 82
+    },
+    {
+      "code": "603169",
+      "name": "兰石重装",
+      "price": 6.29,
+      "target_price": 7.07,
+      "stop_loss": 5.85,
+      "score": 82
+    },
+    {
+      "code": "000818",
+      "name": "航锦科技",
+      "price": 11.35,
+      "target_price": 13.07,
+      "stop_loss": 10.56,
+      "score": 77
+    },
+    {
+      "code": "003039",
+      "name": "顺控发展",
+      "price": 13.19,
+      "target_price": 15.74,
+      "stop_loss": 12.27,
+      "score": 77
+    },
+    {
+      "code": "600396",
+      "name": "华电辽能",
+      "price": 10.13,
+      "target_price": 11.58,
+      "stop_loss": 9.42,
+      "score": 77
+    },
+    {
+      "code": "600576",
+      "name": "祥源文旅",
+      "price": 5.63,
+      "target_price": 6.72,
+      "stop_loss": 5.24,
+      "score": 77
+    },
+    {
+      "code": "600726",
+      "name": "华电能源",
+      "price": 4.6,
+      "target_price": 5.34,
+      "stop_loss": 4.28,
+      "score": 75
+    },
+    {
+      "code": "000409",
+      "name": "云鼎科技",
+      "price": 11.13,
+      "target_price": 11.83,
+      "stop_loss": 10.35,
+      "score": 72
+    },
+    {
+      "code": "000533",
+      "name": "顺钠股份",
+      "price": 10.15,
+      "target_price": 11.04,
+      "stop_loss": 9.44,
+      "score": 72
+    },
+    {
+      "code": "300258",
+      "name": "精锻科技",
+      "price": 10.2,
+      "target_price": 10.82,
+      "stop_loss": 9.49,
+      "score": 72
+    },
+    {
+      "code": "603191",
+      "name": "望变电气",
+      "price": 13.53,
+      "target_price": 14.35,
+      "stop_loss": 12.58,
+      "score": 72
+    },
+    {
+      "code": "603915",
+      "name": "国茂股份",
+      "price": 17.6,
+      "target_price": 18.83,
+      "stop_loss": 16.37,
+      "score": 72
+    },
+    {
+      "code": "605011",
+      "name": "杭州热电",
+      "price": 17.56,
+      "target_price": 18.75,
+      "stop_loss": 16.33,
+      "score": 72
+    }
+  ]
+}
