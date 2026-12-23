@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-23",
+  "position_stocks": [
+    {
+      "code": "003012",
+      "name": "东鹏控股",
+      "price": 4.71,
+      "entry_price": 4.43,
+      "target_price": 4.98,
+      "stop_loss": 4.08,
+      "score": 79
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 11.1,
+      "entry_price": 10.43,
+      "target_price": 12.23,
+      "stop_loss": 9.6,
+      "score": 76
+    },
+    {
+      "code": "000155",
+      "name": "川能动力",
+      "price": 8.61,
+      "entry_price": 8.61,
+      "target_price": 10.32,
+      "stop_loss": 7.92,
+      "score": 76
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "price": 6.75,
+      "entry_price": 6.34,
+      "target_price": 7.14,
+      "stop_loss": 5.83,
+      "score": 75
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "price": 8.81,
+      "entry_price": 8.28,
+      "target_price": 9.81,
+      "stop_loss": 7.62,
+      "score": 74
+    },
+    {
+      "code": "002519",
+      "name": "银河电子",
+      "price": 4.91,
+      "entry_price": 4.62,
+      "target_price": 5.54,
+      "stop_loss": 4.25,
+      "score": 73
+    },
+    {
+      "code": "002191",
+      "name": "劲嘉股份",
+      "price": 3.61,
+      "entry_price": 3.39,
+      "target_price": 4.0,
+      "stop_loss": 3.12,
+      "score": 73
+    },
+    {
+      "code": "603221",
+      "name": "爱丽家居",
+      "price": 15.51,
+      "entry_price": 14.58,
+      "target_price": 17.1,
+      "stop_loss": 13.41,
+      "score": 73
+    },
+    {
+      "code": "605108",
+      "name": "同庆楼",
+      "price": 13.5,
+      "entry_price": 12.69,
+      "target_price": 14.34,
+      "stop_loss": 11.67,
+      "score": 72
+    },
+    {
+      "code": "002969",
+      "name": "嘉美包装",
+      "price": 9.54,
+      "entry_price": 8.97,
+      "target_price": 10.49,
+      "stop_loss": 8.25,
+      "score": 71
+    },
+    {
+      "code": "600256",
+      "name": "广汇能源",
+      "price": 8.35,
+      "entry_price": 8.35,
+      "target_price": 10.41,
+      "stop_loss": 7.68,
+      "score": 71
+    },
+    {
+      "code": "003039",
+      "name": "顺控发展",
+      "price": 13.77,
+      "entry_price": 12.94,
+      "target_price": 15.31,
+      "stop_loss": 11.9,
+      "score": 70
+    },
+    {
+      "code": "002145",
+      "name": "钛能化学",
+      "price": 4.32,
+      "entry_price": 4.32,
+      "target_price": 4.79,
+      "stop_loss": 4.02,
+      "score": 69
+    },
+    {
+      "code": "002839",
+      "name": "张家港行",
+      "price": 4.3,
+      "entry_price": 4.3,
+      "target_price": 4.93,
+      "stop_loss": 4.0,
+      "score": 69
+    },
+    {
+      "code": "002958",
+      "name": "青农商行",
+      "price": 3.01,
+      "entry_price": 3.01,
+      "target_price": 3.53,
+      "stop_loss": 2.8,
+      "score": 69
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 11.1,
+      "target_price": 12.47,
+      "stop_loss": 10.32,
+      "score": 92
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "price": 6.75,
+      "target_price": 7.58,
+      "stop_loss": 6.28,
+      "score": 92
+    },
+    {
+      "code": "603221",
+      "name": "爱丽家居",
+      "price": 15.51,
+      "target_price": 18.01,
+      "stop_loss": 14.42,
+      "score": 87
+    },
+    {
+      "code": "002519",
+      "name": "银河电子",
+      "price": 4.91,
+      "target_price": 5.72,
+      "stop_loss": 4.57,
+      "score": 85
+    },
+    {
+      "code": "002191",
+      "name": "劲嘉股份",
+      "price": 3.61,
+      "target_price": 4.3,
+      "stop_loss": 3.36,
+      "score": 85
+    },
+    {
+      "code": "003012",
+      "name": "东鹏控股",
+      "price": 4.71,
+      "target_price": 5.64,
+      "stop_loss": 4.38,
+      "score": 85
+    },
+    {
+      "code": "002005",
+      "name": "德豪润达",
+      "price": 2.18,
+      "target_price": 2.61,
+      "stop_loss": 2.03,
+      "score": 83
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "price": 6.92,
+      "target_price": 7.94,
+      "stop_loss": 6.44,
+      "score": 82
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "price": 8.81,
+      "target_price": 9.88,
+      "stop_loss": 8.19,
+      "score": 82
+    },
+    {
+      "code": "603880",
+      "name": "南卫股份",
+      "price": 9.47,
+      "target_price": 10.89,
+      "stop_loss": 8.81,
+      "score": 82
+    },
+    {
+      "code": "003039",
+      "name": "顺控发展",
+      "price": 13.77,
+      "target_price": 15.93,
+      "stop_loss": 12.81,
+      "score": 77
+    },
+    {
+      "code": "603335",
+      "name": "迪生力",
+      "price": 5.92,
+      "target_price": 6.74,
+      "stop_loss": 5.51,
+      "score": 77
+    },
+    {
+      "code": "605108",
+      "name": "同庆楼",
+      "price": 13.5,
+      "target_price": 16.0,
+      "stop_loss": 12.56,
+      "score": 77
+    },
+    {
+      "code": "000795",
+      "name": "英洛华",
+      "price": 10.09,
+      "target_price": 11.07,
+      "stop_loss": 9.38,
+      "score": 72
+    },
+    {
+      "code": "001278",
+      "name": "一彬科技",
+      "price": 14.85,
+      "target_price": 16.03,
+      "stop_loss": 13.81,
+      "score": 72
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 16.41,
+      "target_price": 17.99,
+      "stop_loss": 15.26,
+      "score": 72
+    },
+    {
+      "code": "002918",
+      "name": "蒙娜丽莎",
+      "price": 10.03,
+      "target_price": 10.78,
+      "stop_loss": 9.33,
+      "score": 72
+    },
+    {
+      "code": "000155",
+      "name": "川能动力",
+      "price": 8.61,
+      "target_price": 9.33,
+      "stop_loss": 8.01,
+      "score": 72
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "price": 10.96,
+      "target_price": 11.73,
+      "stop_loss": 10.19,
+      "score": 72
+    },
+    {
+      "code": "603696",
+      "name": "安记食品",
+      "price": 15.14,
+      "target_price": 16.63,
+      "stop_loss": 14.08,
+      "score": 72
+    }
+  ]
+}
