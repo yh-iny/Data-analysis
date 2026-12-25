@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-25",
+  "position_stocks": [
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "price": 10.66,
+      "entry_price": 10.02,
+      "target_price": 11.6,
+      "stop_loss": 9.22,
+      "score": 76
+    },
+    {
+      "code": "002702",
+      "name": "海欣食品",
+      "price": 5.17,
+      "entry_price": 4.86,
+      "target_price": 5.52,
+      "stop_loss": 4.47,
+      "score": 75
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "price": 13.54,
+      "entry_price": 12.73,
+      "target_price": 15.24,
+      "stop_loss": 11.71,
+      "score": 74
+    },
+    {
+      "code": "002012",
+      "name": "凯恩股份",
+      "price": 5.7,
+      "entry_price": 5.36,
+      "target_price": 6.39,
+      "stop_loss": 4.93,
+      "score": 73
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 18.33,
+      "entry_price": 17.23,
+      "target_price": 19.72,
+      "stop_loss": 15.85,
+      "score": 70
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "price": 8.47,
+      "entry_price": 7.96,
+      "target_price": 9.1,
+      "stop_loss": 7.32,
+      "score": 70
+    },
+    {
+      "code": "000407",
+      "name": "胜利股份",
+      "price": 3.73,
+      "entry_price": 3.73,
+      "target_price": 4.33,
+      "stop_loss": 3.47,
+      "score": 69
+    },
+    {
+      "code": "002206",
+      "name": "海 利 得",
+      "price": 5.0,
+      "entry_price": 5.0,
+      "target_price": 5.7,
+      "stop_loss": 4.65,
+      "score": 69
+    },
+    {
+      "code": "001227",
+      "name": "兰州银行",
+      "price": 2.05,
+      "entry_price": 2.05,
+      "target_price": 2.37,
+      "stop_loss": 1.91,
+      "score": 69
+    },
+    {
+      "code": "002807",
+      "name": "江阴银行",
+      "price": 4.3,
+      "entry_price": 4.3,
+      "target_price": 4.95,
+      "stop_loss": 4.0,
+      "score": 69
+    },
+    {
+      "code": "000088",
+      "name": "盐 田 港",
+      "price": 5.23,
+      "entry_price": 5.23,
+      "target_price": 5.98,
+      "stop_loss": 4.86,
+      "score": 68
+    },
+    {
+      "code": "002327",
+      "name": "富安娜",
+      "price": 6.11,
+      "entry_price": 6.11,
+      "target_price": 7.14,
+      "stop_loss": 5.68,
+      "score": 66
+    },
+    {
+      "code": "000690",
+      "name": "宝新能源",
+      "price": 5.44,
+      "entry_price": 5.44,
+      "target_price": 6.28,
+      "stop_loss": 5.06,
+      "score": 66
+    },
+    {
+      "code": "002033",
+      "name": "丽江股份",
+      "price": 8.72,
+      "entry_price": 8.72,
+      "target_price": 9.93,
+      "stop_loss": 8.11,
+      "score": 66
+    },
+    {
+      "code": "002572",
+      "name": "索菲亚",
+      "price": 7.08,
+      "entry_price": 7.08,
+      "target_price": 8.12,
+      "stop_loss": 6.58,
+      "score": 66
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "002012",
+      "name": "凯恩股份",
+      "price": 5.7,
+      "target_price": 6.73,
+      "stop_loss": 5.3,
+      "score": 82
+    },
+    {
+      "code": "000985",
+      "name": "大庆华科",
+      "price": 18.55,
+      "target_price": 22.22,
+      "stop_loss": 17.25,
+      "score": 82
+    },
+    {
+      "code": "002702",
+      "name": "海欣食品",
+      "price": 5.17,
+      "target_price": 5.96,
+      "stop_loss": 4.81,
+      "score": 82
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "price": 10.66,
+      "target_price": 12.01,
+      "stop_loss": 9.91,
+      "score": 77
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "price": 8.47,
+      "target_price": 10.14,
+      "stop_loss": 7.88,
+      "score": 77
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 13.43,
+      "target_price": 15.05,
+      "stop_loss": 12.49,
+      "score": 77
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 18.33,
+      "target_price": 20.16,
+      "stop_loss": 17.05,
+      "score": 72
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "price": 13.54,
+      "target_price": 14.97,
+      "stop_loss": 12.59,
+      "score": 72
+    },
+    {
+      "code": "002327",
+      "name": "富安娜",
+      "price": 6.11,
+      "target_price": 6.64,
+      "stop_loss": 5.68,
+      "score": 72
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "price": 7.26,
+      "target_price": 8.03,
+      "stop_loss": 6.75,
+      "score": 67
+    },
+    {
+      "code": "002474",
+      "name": "榕基软件",
+      "price": 6.31,
+      "target_price": 6.98,
+      "stop_loss": 5.87,
+      "score": 67
+    },
+    {
+      "code": "000088",
+      "name": "盐 田 港",
+      "price": 5.23,
+      "target_price": 5.79,
+      "stop_loss": 4.86,
+      "score": 62
+    },
+    {
+      "code": "003012",
+      "name": "东鹏控股",
+      "price": 4.69,
+      "target_price": 5.06,
+      "stop_loss": 4.36,
+      "score": 60
+    },
+    {
+      "code": "002005",
+      "name": "德豪润达",
+      "price": 2.46,
+      "target_price": 2.61,
+      "stop_loss": 2.29,
+      "score": 60
+    },
+    {
+      "code": "002721",
+      "name": "金一文化",
+      "price": 2.26,
+      "target_price": 2.43,
+      "stop_loss": 2.1,
+      "score": 60
+    },
+    {
+      "code": "000407",
+      "name": "胜利股份",
+      "price": 3.73,
+      "target_price": 4.03,
+      "stop_loss": 3.47,
+      "score": 60
+    },
+    {
+      "code": "002191",
+      "name": "劲嘉股份",
+      "price": 3.45,
+      "target_price": 3.85,
+      "stop_loss": 3.21,
+      "score": 60
+    },
+    {
+      "code": "002480",
+      "name": "新筑股份",
+      "price": 5.5,
+      "target_price": 5.96,
+      "stop_loss": 5.12,
+      "score": 57
+    },
+    {
+      "code": "002279",
+      "name": "久其软件",
+      "price": 5.91,
+      "target_price": 6.34,
+      "stop_loss": 5.5,
+      "score": 57
+    },
+    {
+      "code": "000155",
+      "name": "川能动力",
+      "price": 8.66,
+      "target_price": 9.68,
+      "stop_loss": 8.05,
+      "score": 57
+    }
+  ]
+}
