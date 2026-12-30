@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-31",
+  "position_stocks": [
+    {
+      "code": "002116",
+      "name": "中国海诚",
+      "price": 6.68,
+      "entry_price": 6.28,
+      "target_price": 7.33,
+      "stop_loss": 5.78,
+      "score": 84
+    },
+    {
+      "code": "603876",
+      "name": "鼎胜新材",
+      "price": 12.27,
+      "entry_price": 11.53,
+      "target_price": 13.68,
+      "stop_loss": 10.61,
+      "score": 80
+    },
+    {
+      "code": "002543",
+      "name": "万和电气",
+      "price": 6.57,
+      "entry_price": 6.18,
+      "target_price": 6.98,
+      "stop_loss": 5.69,
+      "score": 76
+    },
+    {
+      "code": "605366",
+      "name": "宏柏新材",
+      "price": 7.99,
+      "entry_price": 7.51,
+      "target_price": 8.88,
+      "stop_loss": 6.91,
+      "score": 76
+    },
+    {
+      "code": "002972",
+      "name": "科安达",
+      "price": 10.95,
+      "entry_price": 10.29,
+      "target_price": 11.68,
+      "stop_loss": 9.47,
+      "score": 73
+    },
+    {
+      "code": "000591",
+      "name": "太阳能",
+      "price": 4.03,
+      "entry_price": 4.03,
+      "target_price": 4.74,
+      "stop_loss": 3.75,
+      "score": 69
+    },
+    {
+      "code": "000900",
+      "name": "现代投资",
+      "price": 3.62,
+      "entry_price": 3.62,
+      "target_price": 4.03,
+      "stop_loss": 3.37,
+      "score": 69
+    },
+    {
+      "code": "000778",
+      "name": "新兴铸管",
+      "price": 3.43,
+      "entry_price": 3.43,
+      "target_price": 3.97,
+      "stop_loss": 3.19,
+      "score": 69
+    },
+    {
+      "code": "002839",
+      "name": "张家港行",
+      "price": 4.44,
+      "entry_price": 4.44,
+      "target_price": 5.17,
+      "stop_loss": 4.13,
+      "score": 69
+    },
+    {
+      "code": "000906",
+      "name": "浙商中拓",
+      "price": 4.79,
+      "entry_price": 4.79,
+      "target_price": 5.27,
+      "stop_loss": 4.45,
+      "score": 69
+    },
+    {
+      "code": "000589",
+      "name": "贵州轮胎",
+      "price": 3.94,
+      "entry_price": 3.94,
+      "target_price": 4.45,
+      "stop_loss": 3.66,
+      "score": 69
+    },
+    {
+      "code": "002556",
+      "name": "辉隆股份",
+      "price": 3.96,
+      "entry_price": 3.96,
+      "target_price": 4.51,
+      "stop_loss": 3.68,
+      "score": 69
+    },
+    {
+      "code": "300043",
+      "name": "星辉娱乐",
+      "price": 3.61,
+      "entry_price": 3.61,
+      "target_price": 4.14,
+      "stop_loss": 3.36,
+      "score": 69
+    },
+    {
+      "code": "300145",
+      "name": "南方泵业",
+      "price": 3.37,
+      "entry_price": 3.37,
+      "target_price": 3.95,
+      "stop_loss": 3.13,
+      "score": 69
+    },
+    {
+      "code": "000839",
+      "name": "国安股份",
+      "price": 2.6,
+      "entry_price": 2.42,
+      "target_price": 2.7,
+      "stop_loss": 2.2,
+      "score": 68
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "002543",
+      "name": "万和电气",
+      "price": 6.57,
+      "target_price": 7.53,
+      "stop_loss": 6.11,
+      "score": 97
+    },
+    {
+      "code": "002221",
+      "name": "东华能源",
+      "price": 2.95,
+      "target_price": 3.34,
+      "stop_loss": 2.74,
+      "score": 95
+    },
+    {
+      "code": "000839",
+      "name": "国安股份",
+      "price": 2.6,
+      "target_price": 3.07,
+      "stop_loss": 2.42,
+      "score": 85
+    },
+    {
+      "code": "601106",
+      "name": "中国一重",
+      "price": 2.87,
+      "target_price": 3.36,
+      "stop_loss": 2.67,
+      "score": 85
+    },
+    {
+      "code": "000020",
+      "name": "深华发Ａ",
+      "price": 9.65,
+      "target_price": 11.47,
+      "stop_loss": 8.97,
+      "score": 82
+    },
+    {
+      "code": "603458",
+      "name": "勘设股份",
+      "price": 7.04,
+      "target_price": 8.45,
+      "stop_loss": 6.55,
+      "score": 82
+    },
+    {
+      "code": "600654",
+      "name": "中安科",
+      "price": 3.23,
+      "target_price": 3.64,
+      "stop_loss": 3.0,
+      "score": 80
+    },
+    {
+      "code": "002972",
+      "name": "科安达",
+      "price": 10.95,
+      "target_price": 12.72,
+      "stop_loss": 10.18,
+      "score": 77
+    },
+    {
+      "code": "002105",
+      "name": "信隆健康",
+      "price": 5.05,
+      "target_price": 5.96,
+      "stop_loss": 4.7,
+      "score": 77
+    },
+    {
+      "code": "000151",
+      "name": "中成股份",
+      "price": 9.13,
+      "target_price": 10.3,
+      "stop_loss": 8.49,
+      "score": 77
+    },
+    {
+      "code": "000590",
+      "name": "古汉医药",
+      "price": 8.07,
+      "target_price": 9.35,
+      "stop_loss": 7.51,
+      "score": 77
+    },
+    {
+      "code": "300374",
+      "name": "中铁装配",
+      "price": 9.08,
+      "target_price": 10.46,
+      "stop_loss": 8.44,
+      "score": 77
+    },
+    {
+      "code": "603876",
+      "name": "鼎胜新材",
+      "price": 12.27,
+      "target_price": 14.0,
+      "stop_loss": 11.41,
+      "score": 77
+    },
+    {
+      "code": "600241",
+      "name": "时代万恒",
+      "price": 7.63,
+      "target_price": 8.84,
+      "stop_loss": 7.1,
+      "score": 77
+    },
+    {
+      "code": "000695",
+      "name": "滨海能源",
+      "price": 11.4,
+      "target_price": 12.2,
+      "stop_loss": 10.6,
+      "score": 72
+    },
+    {
+      "code": "002805",
+      "name": "丰元股份",
+      "price": 13.45,
+      "target_price": 14.68,
+      "stop_loss": 12.51,
+      "score": 72
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "price": 16.95,
+      "target_price": 18.25,
+      "stop_loss": 15.76,
+      "score": 72
+    },
+    {
+      "code": "603103",
+      "name": "横店影视",
+      "price": 19.5,
+      "target_price": 21.55,
+      "stop_loss": 18.14,
+      "score": 72
+    },
+    {
+      "code": "603577",
+      "name": "汇金通",
+      "price": 7.65,
+      "target_price": 8.44,
+      "stop_loss": 7.11,
+      "score": 72
+    },
+    {
+      "code": "600191",
+      "name": "华资实业",
+      "price": 8.17,
+      "target_price": 8.79,
+      "stop_loss": 7.6,
+      "score": 72
+    }
+  ]
+}
